@@ -130,6 +130,11 @@ actions fixadas por SHA com `actions.lock`.
 > plantio (README + THREAT-MODEL + trava) fica registrado como
 > ressalva para commit próprio quando a rota responder.
 
+## Próximos passos
+
+- Plantar o canário A49 quando a rota responder (cartão do Manoel; ressalva registrada, sem URL inventada).
+- Fechar os gaps A65 nomeados na matriz (dono Pôti, prazo 2026-12-21).
+
 ## Licença
 
 MIT — ver `LICENSE`.

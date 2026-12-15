@@ -1,8 +1,11 @@
 "use strict";
 /* Frame-buster (baseline A7): Pages não permite X-Frame-Options. */
 if (window.top !== window.self) {
-  document.documentElement.textContent = "";
-  throw new Error("embutido em iframe");
+  try {
+    window.top.location = window.self.location.href;
+  } catch (e) {
+    document.documentElement.textContent = "";
+  }
 }
 var D = window.DADOS;
 var A = D.agregados;
@@ -140,7 +143,7 @@ function baixar(nome, conteudo, tipo) {
 }
 function celula(v) {
   var t = String(v == null ? "" : v);
-  return /^[=+\-@\t\r]/.test(t) ? "'" + t : t;
+  return /^[ \t]*[=+\-@\t\r]/.test(t) ? "'" + t : t;
 }
 function csvExport() {
   var linhas = [["secao", "item", "valor_brl", "obs"]];

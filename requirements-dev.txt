@@ -1,8 +1,10 @@
-# Dependências de desenvolvimento (testes + auditoria).
+# Dependências de desenvolvimento (testes + auditoria) — versões exatas
+# pinadas (auditoria 15/12/2026: nbformat/nbconvert/ipykernel/
+# jupyter_client estavam sem versão e o CI instalava flutuante).
 -r requirements.txt
 pytest==9.2.0
 pip-audit==2.10.1
-nbformat
-nbconvert
-ipykernel
-jupyter_client
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
+jupyter_client==8.10.0
