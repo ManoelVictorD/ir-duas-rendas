@@ -12,7 +12,7 @@
 //                                     [--chrome /caminho/do/chrome]
 // O binário pode vir de CHROME_PATH. Sem navegador, aborta com exit 2.
 import { execSync, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -28,19 +28,32 @@ for (let i = 0; i < args.length; i += 1) {
 
 function findChrome() {
   if (chromeArg && existsSync(chromeArg)) return chromeArg;
-  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) {
-    return process.env.CHROME_PATH;
+  for (const envName of ["CHROME_PATH", "CHROME_BIN", "PUPPETEER_EXECUTABLE_PATH"]) {
+    const fromEnv = process.env[envName];
+    if (fromEnv && existsSync(fromEnv)) return fromEnv;
+  }
+  // Caminhos conhecidos do runner ubuntu-latest (google-chrome pré-instalado)
+  // e de instalações comuns — antes de depender do PATH.
+  for (const known of [
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/google-chrome",
+    "/opt/google/chrome/chrome",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/chromium",
+    "/snap/bin/chromium",
+  ]) {
+    if (existsSync(known)) return known;
   }
   const cache = join(homedir(), ".cache", "ms-playwright");
   try {
     for (const entry of readdirSync(cache)) {
-      if (entry.startsWith("chromium_headless_shell-")) {
-        const p = join(cache, entry, "chrome-headless-shell-linux64", "chrome-headless-shell");
-        if (existsSync(p)) return p;
-      }
-      if (entry.startsWith("chromium-")) {
-        const p = join(cache, entry, "chrome-linux", "chrome");
-        if (existsSync(p)) return p;
+      for (const rel of [
+        join(entry, "chrome-headless-shell-linux64", "chrome-headless-shell"),
+        join(entry, "chrome-linux64", "chrome"),
+        join(entry, "chrome-linux", "chrome"),
+      ]) {
+        const candidate = join(cache, rel);
+        if (existsSync(candidate)) return candidate;
       }
     }
   } catch {
@@ -65,35 +78,99 @@ if (!executable) {
   console.error("ERRO: nenhum Chromium/Chrome encontrado (CHROME_PATH, cache do Playwright ou sistema).");
   process.exit(2);
 }
-
-const port = 9333;
-const proc = spawn(
-  executable,
-  [
-    "--headless",
-    "--disable-gpu",
-    "--no-sandbox",
-    `--remote-debugging-port=${port}`,
-    `--user-data-dir=${mkdtempSync(join(tmpdir(), "console-check-"))}`,
-    "--remote-debugging-address=127.0.0.1",
-    "about:blank",
-  ],
-  { stdio: "ignore" },
-);
+console.log(`console-check: usando Chromium em ${executable}`);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function waitJson(pathname) {
-  for (let i = 0; i < 50; i += 1) {
+
+// Sobe o Chromium e espera o DevTools Protocol responder de verdade.
+// Fechamento auditoria 15/12/2026: no runner o CDP não respondeu em 10s
+// com stderr descartado (falha cega). Agora: flags de container/runner
+// (--no-sandbox, --disable-dev-shm-usage), porta efêmera lida de
+// DevToolsActivePort (sem colisão de porta fixa), stderr capturado para o
+// diagnóstico, espera de até 60s por tentativa e até 3 tentativas com
+// perfil limpo — sem nunca degradar para grep estático.
+async function launchChrome(attempt) {
+  const userDataDir = mkdtempSync(join(tmpdir(), "console-check-"));
+  const headlessFlag = attempt === 2 ? "--headless" : "--headless=new";
+  const proc = spawn(
+    executable,
+    [
+      headlessFlag,
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
+      "--disable-software-rasterizer",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--disable-background-networking",
+      "--disable-sync",
+      "--mute-audio",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank",
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] },
+  );
+  let stderrTail = "";
+  proc.stderr.on("data", (chunk) => {
+    stderrTail = (stderrTail + chunk.toString()).slice(-4000);
+  });
+  proc.stdout.on("data", () => {});
+  let exitInfo = null;
+  proc.on("error", (err) => {
+    exitInfo = `erro ao executar: ${err.message}`;
+  });
+  proc.on("exit", (code, signal) => {
+    exitInfo = `saiu com código ${code} sinal ${signal}`;
+  });
+
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline) {
+    if (exitInfo) break;
     try {
-      const res = await fetch(`http://127.0.0.1:${port}${pathname}`);
-      if (res.ok) return await res.json();
+      const portFile = readFileSync(join(userDataDir, "DevToolsActivePort"), "utf8");
+      const port = Number.parseInt(portFile.split("\n")[0], 10);
+      if (port > 0) {
+        const res = await fetch(`http://127.0.0.1:${port}/json/list`, {
+          signal: AbortSignal.timeout(2000),
+        });
+        if (res.ok) {
+          const targets = await res.json();
+          if (Array.isArray(targets) && targets.length > 0) {
+            return { proc, userDataDir, targets };
+          }
+        }
+      }
     } catch {
-      // ainda subindo
+      // ainda subindo (arquivo de porta ausente ou CDP sem responder)
     }
-    await sleep(200);
+    await sleep(250);
   }
-  throw new Error("Chromium não respondeu no DevTools Protocol");
+  proc.kill("SIGKILL");
+  rmSync(userDataDir, { recursive: true, force: true });
+  throw new Error(
+    `tentativa ${attempt}: Chromium não respondeu no DevTools Protocol` +
+      (exitInfo ? ` (${exitInfo})` : " em 60s") +
+      (stderrTail.trim() ? `\nstderr do Chromium:\n${stderrTail.trim()}` : ""),
+  );
 }
+
+let launched = null;
+let lastError = null;
+for (let attempt = 1; attempt <= 3 && !launched; attempt += 1) {
+  try {
+    launched = await launchChrome(attempt);
+  } catch (err) {
+    lastError = err;
+    console.error(err.message);
+    if (attempt < 3) await sleep(1000 * attempt);
+  }
+}
+if (!launched) throw lastError ?? new Error("Chromium não respondeu no DevTools Protocol");
+const { proc, userDataDir, targets: cdpTargets } = launched;
 
 // Ruído do AMBIENTE (não do site): renderização por software do Chromium.
 const AMBIENT_NOISE = [/SwiftShader/i, /GL Driver/i, /GPU process/i];
@@ -105,7 +182,7 @@ function record(text) {
 }
 
 try {
-  const targets = await waitJson("/json/list");
+  const targets = cdpTargets;
   const page = targets.find((t) => t.type === "page") ?? targets[0];
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
@@ -182,6 +259,7 @@ try {
   ws.close();
 } finally {
   proc.kill("SIGTERM");
+  rmSync(userDataDir, { recursive: true, force: true });
 }
 
 for (const text of ignored) console.log(`ignorado (ruído do ambiente): ${text}`);
