@@ -1,0 +1,5 @@
+item,status,motivo,fonte_consultada,data_consulta
+tabela-oficial-vigente,a confirmar na fonte oficial,Este projeto não reproduz tabela oficial além da premissa da isenção por fonte; conferir a tabela vigente antes de decidir,receita-federal-ir,2026-12-15
+deducoes-e-dependentes,fora da projeção padrão,Dependentes saúde educação e outras deduções entram pelo campo de deduções anuais informadas,receita-federal-ir,2026-12-15
+decimo-terceiro-e-ferias,fora da projeção padrão,Rendimentos com tributação própria ou exclusiva não são modelados nesta versão,receita-federal-ir,2026-12-15
+enquadramento-pgbl,a confirmar com a contabilidade,Regime de tributação declaração completa e teto aplicável dependem do caso concreto,receita-federal-ir,2026-12-15

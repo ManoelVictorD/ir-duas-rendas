@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>IR Duas Rendas — relatório</title>
+<style>
+body{font-family:Georgia,serif;background:#f4f1de;color:#22223b;margin:0}
+header{background:#5b2333;color:#f4f1de;padding:2.5rem 1.25rem}
+header h1{margin:0;font-size:2.2rem} header h1 span{color:#e0a458}
+main{max-width:64rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0;background:#fffdf4}
+th{background:#5b2333;color:#fff;text-align:left;padding:.5rem}
+td{border-bottom:1px solid #d8cfb8;padding:.45rem .5rem}
+.kpis{display:flex;gap:1rem;flex-wrap:wrap}
+.kpi{border:2px solid #5b2333;padding:1rem;min-width:10rem;background:#fffdf4}
+.kpi b{font-size:1.7rem;display:block}
+.aviso{border-left:6px solid #b23a48;background:#fdf0ec;padding:1rem}
+</style>
+</head>
+<body>
+<header><h1>IR <span>Duas Rendas</span></h1>
+<p>A isenção até R$ 5 mil é por fonte pagadora. Somando as fontes no
+ajuste anual, quem parecia isento pode ter imposto a pagar — e o prazo
+do PGBL fecha em 31/12/2026. Foto de 2026-12-15,
+cenários sintéticos e faixas de estimativa editáveis.</p></header>
+<main>
+<section class="kpis">
+<div class="kpi"><b>18</b>cenários sintéticos projetados</div>
+<div class="kpi"><b>10</b>na armadilha (retenção zero, ajuste positivo)</div>
+<div class="kpi"><b>R$ 9.270,00</b>saldo estimado do exemplo 2× R$ 4.800 sem PGBL</div>
+<div class="kpi"><b>R$ 1.350,00</b>economia estimada do PGBL nesse exemplo</div>
+</section>
+<h2>Grade de cenários sintéticos</h2>
+<table><thead><tr><th>Cenário</th><th>Fonte A/mês</th><th>Fonte B/mês</th>
+<th>Retenção nas fontes</th><th>Imposto do ajuste</th><th>Saldo</th>
+<th>Armadilha</th></tr></thead><tbody><tr><td>alta-9000-mais-4000</td><td>R$ 9.000,00</td><td>R$ 4.000,00</td><td>R$ 7.650,00</td><td>R$ 20.250,00</td><td><strong>R$ 12.600,00</strong></td><td>não</td></tr><tr><td>baixas-2000-1800</td><td>R$ 2.000,00</td><td>R$ 1.800,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 0,00</strong></td><td>não</td></tr><tr><td>duas-fontes-2500</td><td>R$ 2.500,00</td><td>R$ 2.500,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 0,00</strong></td><td>não</td></tr><tr><td>duas-fontes-3000</td><td>R$ 3.000,00</td><td>R$ 3.000,00</td><td>R$ 0,00</td><td>R$ 900,00</td><td><strong>R$ 900,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-3500</td><td>R$ 3.500,00</td><td>R$ 3.500,00</td><td>R$ 0,00</td><td>R$ 2.700,00</td><td><strong>R$ 2.700,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-4000</td><td>R$ 4.000,00</td><td>R$ 4.000,00</td><td>R$ 0,00</td><td>R$ 4.950,00</td><td><strong>R$ 4.950,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-4800</td><td>R$ 4.800,00</td><td>R$ 4.800,00</td><td>R$ 0,00</td><td>R$ 9.270,00</td><td><strong>R$ 9.270,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-4800-pgbl-teto</td><td>R$ 4.800,00</td><td>R$ 4.800,00</td><td>R$ 0,00</td><td>R$ 9.270,00</td><td><strong>R$ 9.270,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-4800-sem-pgbl</td><td>R$ 4.800,00</td><td>R$ 4.800,00</td><td>R$ 0,00</td><td>R$ 9.270,00</td><td><strong>R$ 9.270,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-5000</td><td>R$ 5.000,00</td><td>R$ 5.000,00</td><td>R$ 0,00</td><td>R$ 10.350,00</td><td><strong>R$ 10.350,00</strong></td><td>sim</td></tr><tr><td>duas-fontes-6000</td><td>R$ 6.000,00</td><td>R$ 6.000,00</td><td>R$ 1.800,00</td><td>R$ 16.950,00</td><td><strong>R$ 15.150,00</strong></td><td>não</td></tr><tr><td>duas-fontes-7000</td><td>R$ 7.000,00</td><td>R$ 7.000,00</td><td>R$ 5.400,00</td><td>R$ 23.550,00</td><td><strong>R$ 18.150,00</strong></td><td>não</td></tr><tr><td>emprego-4500-aluguel-1500</td><td>R$ 4.500,00</td><td>R$ 1.500,00</td><td>R$ 0,00</td><td>R$ 900,00</td><td><strong>R$ 900,00</strong></td><td>sim</td></tr><tr><td>emprego-5000-freela-2000</td><td>R$ 5.000,00</td><td>R$ 2.000,00</td><td>R$ 0,00</td><td>R$ 2.700,00</td><td><strong>R$ 2.700,00</strong></td><td>sim</td></tr><tr><td>fonte-alta-9000</td><td>R$ 9.000,00</td><td>R$ 0,00</td><td>R$ 7.650,00</td><td>R$ 7.650,00</td><td><strong>R$ 0,00</strong></td><td>não</td></tr><tr><td>parcial-4800-6meses</td><td>R$ 4.800,00</td><td>R$ 4.800,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 0,00</strong></td><td>não</td></tr><tr><td>tres-mil-e-4999</td><td>R$ 3.000,00</td><td>R$ 4.999,00</td><td>R$ 0,00</td><td>R$ 4.947,24</td><td><strong>R$ 4.947,24</strong></td><td>sim</td></tr><tr><td>uma-fonte-4800</td><td>R$ 4.800,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 0,00</strong></td><td>não</td></tr></tbody></table>
+<div class="aviso"><h3>Leitura honesta</h3>
+<p>As faixas são parâmetros de estimativa editáveis, não tabela oficial
+reproduzida. Deduções, dependentes, 13º e enquadramento do PGBL mudam
+o resultado: confirme com a sua contabilidade antes de decidir.</p></div>
+<p>Dataset v1.0.0 · gerado em
+2026-12-15 · reproduzível com
+<code>python scripts/build_dataset.py</code>.</p>
+</main>
+</body>
+</html>

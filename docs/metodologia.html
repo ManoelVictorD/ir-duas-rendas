@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Metodologia — IR Duas Rendas</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="wrap"><p class="kicker">IR Duas Rendas</p>
+<h1>Metodologia</h1><p class="meta"><a href="index.html">voltar ao painel</a></p>
+</div></header><main class="wrap">
+<h2>Premissa</h2>
+<p>A isenção do IR até R$ 5.000/mês é aplicada por fonte pagadora e o
+prazo do aporte PGBL considerado é 31/12/2026. É a única premissa dada;
+este projeto não reproduz tabela oficial além dela.</p>
+<h2>Modelo</h2>
+<p>Retenção por fonte: imposto estimado sobre a renda mensal de cada
+fonte, com a isenção aplicada em cada uma. Ajuste anual: as fontes são
+somadas, deduções informadas e o PGBL dedutível reduzem a base, e o
+imposto é projetado sobre a renda mensal média única (base anual / 12,
+× 12). Saldo positivo é imposto estimado a pagar; negativo, restituição
+estimada.</p>
+<p>As faixas são marginais e editáveis: cada alíquota incide só sobre a
+fatia do excedente acima da isenção. Os valores padrão são estimativa
+declarada para enxergar a armadilha, não tabela oficial.</p>
+<h2>PGBL</h2>
+<p>Dedução limitada a percentual editável da renda anual e somente com
+aporte até 31/12/2026; depois do prazo, a dedução é zero e a demo avisa.</p>
+<h2>Reprodução</h2>
+<p><code>python scripts/build_dataset.py</code> valida os CSVs, projeta
+18 cenários sintéticos, refaz agregações em DuckDB e Polars (divergência
+quebra o build) e gera <code>metricas.json</code>. O CI reconstrói e
+compara com o commitado.</p>
+<h2>Limites</h2>
+<ul><li>Cenários sintéticos; nenhum dado real de contribuinte.</li>
+<li>Deduções, dependentes, 13º, férias e rendimentos exclusivos fora do
+modelo padrão (deduções entram pelo campo informado).</li>
+<li>Enquadramento e teto do PGBL dependem do caso concreto.</li></ul>
+</main></body></html>

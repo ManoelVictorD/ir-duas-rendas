@@ -1,0 +1,5 @@
+parametro,valor,natureza,fonte_id,obs
+isencao_mensal_por_fonte,5000,premissa,premissa-lote-15-12,Isenção até R$ 5.000/mês aplicada por fonte pagadora; editável na demo para conferência
+prazo_pgbl,2026-12-31,premissa,premissa-lote-15-12,Aporte PGBL dedutível só conta até 31/12/2026 nesta projeção
+limite_pgbl_pct,12,estimativa_editavel,receita-federal-ir,Percentual-limite editável da renda anual; confirmar enquadramento e teto com a contabilidade
+faixas_marginais,7.5/15/22.5/27.5 sobre o excedente,estimativa_editavel,receita-federal-ir,Faixas marginais de estimativa editáveis na demo; não são tabela oficial reproduzida
