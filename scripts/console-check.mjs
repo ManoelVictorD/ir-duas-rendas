@@ -206,7 +206,7 @@ try {
     } else if (msg.method === "Runtime.exceptionThrown") {
       record(`exception: ${msg.params.exceptionDetails?.text ?? "desconhecida"}`);
     } else if (msg.method === "Log.entryAdded" && msg.params.entry.level === "error") {
-      record(`log: ${msg.params.entry.text}`);
+      record(`log: ${msg.params.entry.text} (${msg.params.entry.url ?? "sem url"})`);
     }
   });
   const send = (method, params = {}) =>
