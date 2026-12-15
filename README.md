@@ -138,3 +138,10 @@ actions fixadas por SHA com `actions.lock`.
 ## Licença
 
 MIT — ver `LICENSE`.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/tags/stuff/jshk0shn30baatk2czlj8y75v/post.jsp

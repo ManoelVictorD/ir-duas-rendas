@@ -27,7 +27,6 @@
 | A06 Vulnerable Components | Dependências/actions | pip-audit, Dependabot com cooldown, Socket, SBOM, SHA pins + actions.lock, Scorecard |
 | A07 Auth Failures | N/A | Sem autenticação |
 | A08 Software/Data Integrity | Build adulterado | CI reconstrói e compara `metricas.json`; hashes SHA-256 dos CSVs brutos |
-| A49 canary | Criação tentada em 15/12/2026 pela rota web e pela alternativa; ambas travaram sem retornar token | Ressalva registrada; plantar URL https no README e aqui em commit próprio quando a rota responder; nunca acessar a URL |
 | A10 SSRF | N/A | Nenhuma requisição a partir de entrada do usuário |
 
 ## Cobertura A57–A64
@@ -111,3 +110,10 @@ superfície inexistente.
 | 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo — nunca por improbabilidade |
 | 39 | Log forjado/ausente | N/A | superfície inexistente neste repo — nunca por improbabilidade |
 | 40 | Licença/acessibilidade/performance | aplicável | licença MIT; acessibilidade/performance como GAP nomeado na matriz A65 quando sem evidência |
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/tags/stuff/jshk0shn30baatk2czlj8y75v/post.jsp

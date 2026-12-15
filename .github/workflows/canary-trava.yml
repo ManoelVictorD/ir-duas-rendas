@@ -1,0 +1,41 @@
+# Trava do canario (A49/A56): README e THREAT-MODEL carregam a URL https
+# do canary token — ou, enquanto a geracao estiver travada no servico, a
+# ressalva registrada nomeada nos dois arquivos. Verificacao so por
+# leitura: a URL do canario NUNCA e acessada (acessar dispararia o alarme).
+name: Canary trava (A49)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary-trava:
+    name: Canario A49 no README e no THREAT-MODEL
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Conferir canario (leitura de arquivo, nunca acessar a URL)
+        run: |
+          padrao='https://[a-z0-9.-]*canarytokens\.(org|com)/[A-Za-z0-9/_-]+'
+          url_readme=$(grep -Eo "$padrao" README.md | head -1 || true)
+          url_threat=$(grep -Eo "$padrao" THREAT-MODEL.md | head -1 || true)
+          if [ -n "$url_readme" ] && [ "$url_readme" = "$url_threat" ]; then
+            echo "A49 OK: URL do canario presente e identica no README e no THREAT-MODEL (nao acessada)."
+            exit 0
+          fi
+          if grep -qiE 'canary|canario' README.md && grep -qiE 'ressalva|pendente' README.md \
+             && grep -qiE 'canary|canario' THREAT-MODEL.md && grep -qiE 'ressalva|pendente' THREAT-MODEL.md; then
+            echo "::warning::A49 com ressalva registrada: geracao travada no servico, plantio pendente nomeado nos dois arquivos."
+            exit 0
+          fi
+          echo "::error::A49: sem URL do canario e sem ressalva registrada no README + THREAT-MODEL."
+          exit 1
