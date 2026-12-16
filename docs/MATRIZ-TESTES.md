@@ -14,9 +14,9 @@ declarada (revisão cética A54: auditoria quíntupla 15/12/2026); evidência se
 | Contrato/API | N/A | sem API/backend |
 | Sistema | evidência | pipeline CSV → dataset/dashboard/relatório reconstruído no CI |
 | E2E/UI | evidência | console silencioso A39 real (scripts/console-check.mjs, Chromium headless com interação) no CI |
-| Acessibilidade | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Visual/regressão | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Performance | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Acessibilidade | evidência | axe-core 4.14.1 + jsdom 27.4.0 no job `axe-elevacao` do CI (`node scripts/axe-check.mjs`, 0 critical/serious) + a11y estática em tests/test_elevacao.py |
+| Visual/regressão | evidência | snapshot estrutural versionado (tests/snapshot_estrutura.json) conferido em tests/test_elevacao.py; screenshot de navegador segue GAP registrado abaixo |
+| Performance | evidência | orçamento de bytes do dashboard (≤24146) em tests/test_elevacao.py (ratchet +15% sobre o medido) |
 | Carga | N/A | estático + cálculo local trivial, sem servidor |
 | Estresse | N/A | estático + cálculo local trivial, sem servidor |
 | Soak | N/A | estático + cálculo local trivial, sem servidor |
@@ -28,7 +28,7 @@ declarada (revisão cética A54: auditoria quíntupla 15/12/2026); evidência se
 | Secret scan | evidência | Gitleaks (trava A51) + TruffleHog no CI |
 | Fuzz | evidência | tests/test_fuzz.py (CSV hostil) na suíte |
 | Pentest | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Mutação | evidência | mutmut 3.10.0 em src/ir_duas_rendas/finance.py (workflow mutacao.yml semanal + manual, `mutmut run`) |
 | Property-based | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Snapshot | evidência | metricas.json reconstruído e comparado no CI (reprodutibilidade) |
 | Compatibilidade | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
@@ -49,3 +49,16 @@ declarada (revisão cética A54: auditoria quíntupla 15/12/2026); evidência se
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data: Componente, Acessibilidade, Visual/regressão, Performance, Pentest, Mutação, Property-based, Compatibilidade, Dispositivo, Responsivo, Offline/PWA, Caos/resiliência, Observabilidade, Aceitação/UAT, i18n.
+
+
+## Elevação onda 1 — 16/12/2026
+
+- Coverage: coverage.py 7.18.0 no CI (`coverage run -m pytest -q && coverage report`),
+  medido 85% em src/ir_duas_rendas, threshold ratchet 82% em
+  pyproject `[tool.coverage.report] fail_under` (margem de ambiente; meta ≥90 em subida).
+- Frescor: `gerado_em` em data/processed/metricas.json com validade de 180 dias
+  conferida em tests/test_elevacao.py — CI falha quando vence.
+- innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
+  prova executável de payload no job axe; guarda estática na suíte.
+- Restante honesto: screenshot visual de navegador, pentest, dispositivo,
+  responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.
