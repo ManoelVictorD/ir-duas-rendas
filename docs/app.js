@@ -32,7 +32,7 @@ el("kpi-pgbl").textContent = brl(A.exemplo_duas_4800.economia_pgbl);
 var faixasBox = el("faixas");
 D.faixas_estimativa.forEach(function (f, i) {
   var lab = document.createElement("label");
-  lab.innerHTML = "Faixa " + (i + 1) + " — largura (R$) / alíquota (%)";
+  lab.textContent = "Faixa " + (i + 1) + " — largura (R$) / alíquota (%)";
   var larg = document.createElement("input");
   larg.type = "number"; larg.min = "0"; larg.step = "50";
   larg.id = "faixa-larg-" + i;
