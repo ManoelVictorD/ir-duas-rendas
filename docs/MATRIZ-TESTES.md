@@ -54,8 +54,8 @@ GAPs abertos nesta data: Componente, Acessibilidade, Visual/regressão, Performa
 ## Elevação onda 1 — 16/12/2026
 
 - Coverage: coverage.py 7.18.0 no CI (`python -m coverage run -m pytest -q && python -m coverage report`),
-  medido 85% em src/ir_duas_rendas, threshold ratchet 82% em
-  pyproject `[tool.coverage.report] fail_under` (margem de ambiente; meta ≥90 em subida).
+  medido 85% em src/ir_duas_rendas, threshold ratchet 85% (= medido, A82) em
+  pyproject `[tool.coverage.report] fail_under` (meta ≥90 em subida).
 - Frescor: `gerado_em` em data/processed/metricas.json com validade de 180 dias
   conferida em tests/test_elevacao.py — CI falha quando vence.
 - innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;

@@ -35,7 +35,7 @@ testpaths = ["tests"]
 source = ["src/ir_duas_rendas"]
 
 [tool.coverage.report]
-fail_under = 82
+fail_under = 85
 show_missing = true
 
 [tool.mutmut]
