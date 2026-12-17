@@ -222,4 +222,4 @@ el("tabela-averificar").querySelector("tbody").innerHTML = D.a_verificar.map(fun
   return "<tr><td>" + esc(l.item.replace(/-/g, " ")) + "</td><td>" +
     esc(l.status) + "</td><td>" + esc(l.motivo) + "</td></tr>";
 }).join("");
-document.querySelector("[data-estado=\"carregando\"]")?.remove();
+document.querySelector?.("[data-estado=\"carregando\"]")?.remove();
