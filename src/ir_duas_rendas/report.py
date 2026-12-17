@@ -1,4 +1,5 @@
 """Relatório estático (report/index.html) gerado das métricas, sem JS."""
+
 from __future__ import annotations
 
 import html
@@ -26,7 +27,8 @@ def render() -> Path:
         f"<td>{_brl(p['imposto_ajuste_sem_pgbl'])}</td>"
         f"<td><strong>{_brl(p['saldo_ajuste_sem_pgbl'])}</strong></td>"
         f"<td>{'sim' if p['armadilha_duas_rendas'] else 'não'}</td></tr>"
-        for p in m["projecoes"])
+        for p in m["projecoes"]
+    )
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -52,14 +54,14 @@ td{{border-bottom:1px solid #d8cfb8;padding:.45rem .5rem}}
 <header><h1>IR <span>Duas Rendas</span></h1>
 <p>A isenção até R$ 5 mil é por fonte pagadora. Somando as fontes no
 ajuste anual, quem parecia isento pode ter imposto a pagar — e o prazo
-do PGBL fecha em 31/12/2026. Foto de {html.escape(m['gerado_em'])},
+do PGBL fecha em 31/12/2026. Foto de {html.escape(m["gerado_em"])},
 cenários sintéticos e faixas de estimativa editáveis.</p></header>
 <main>
 <section class="kpis">
-<div class="kpi"><b>{a['cenarios']}</b>cenários sintéticos projetados</div>
-<div class="kpi"><b>{a['cenarios_armadilha']}</b>na armadilha (retenção zero, ajuste positivo)</div>
-<div class="kpi"><b>{_brl(ex['saldo_ajuste_sem_pgbl'])}</b>saldo estimado do exemplo 2× R$ 4.800 sem PGBL</div>
-<div class="kpi"><b>{_brl(ex['economia_pgbl'])}</b>economia estimada do PGBL nesse exemplo</div>
+<div class="kpi"><b>{a["cenarios"]}</b>cenários sintéticos projetados</div>
+<div class="kpi"><b>{a["cenarios_armadilha"]}</b>na armadilha (retenção zero, ajuste positivo)</div>
+<div class="kpi"><b>{_brl(ex["saldo_ajuste_sem_pgbl"])}</b>saldo estimado do exemplo 2× R$ 4.800 sem PGBL</div>
+<div class="kpi"><b>{_brl(ex["economia_pgbl"])}</b>economia estimada do PGBL nesse exemplo</div>
 </section>
 <h2>Grade de cenários sintéticos</h2>
 <table><thead><tr><th>Cenário</th><th>Fonte A/mês</th><th>Fonte B/mês</th>
@@ -69,8 +71,8 @@ cenários sintéticos e faixas de estimativa editáveis.</p></header>
 <p>As faixas são parâmetros de estimativa editáveis, não tabela oficial
 reproduzida. Deduções, dependentes, 13º e enquadramento do PGBL mudam
 o resultado: confirme com a sua contabilidade antes de decidir.</p></div>
-<p>Dataset v{html.escape(m['versao'])} · gerado em
-{html.escape(m['gerado_em'])} · reproduzível com
+<p>Dataset v{html.escape(m["versao"])} · gerado em
+{html.escape(m["gerado_em"])} · reproduzível com
 <code>python scripts/build_dataset.py</code>.</p>
 </main>
 </body>

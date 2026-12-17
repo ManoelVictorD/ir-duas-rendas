@@ -6,6 +6,7 @@ a_verificar.csv, fora da vitrine. Nenhuma linha pode se declarar
 "oficial" — a única premissa dada é a isenção até R$ 5 mil por fonte
 pagadora e o prazo do PGBL em 31/12/2026.
 """
+
 from __future__ import annotations
 
 import csv
@@ -33,20 +34,19 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
         raise ErroValidacao(f"{caminho.name}: contém NUL")
     leitor = csv.DictReader(decodificado.splitlines())
     if leitor.fieldnames != colunas:
-        raise ErroValidacao(
-            f"{caminho.name}: cabeçalho {leitor.fieldnames} != {colunas}")
+        raise ErroValidacao(f"{caminho.name}: cabeçalho {leitor.fieldnames} != {colunas}")
     linhas = []
     for i, linha in enumerate(leitor, start=2):
         if i > MAX_LINHAS:
             raise ErroValidacao(f"{caminho.name}: linhas demais")
         if None in linha:
             raise ErroValidacao(f"{caminho.name}:{i}: colunas excedentes")
-        for chave, valor in linha.items():
+        for valor in linha.values():
             if not isinstance(valor, str) or len(valor) > MAX_CAMPO:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
             if valor[:1] in ("=", "+", "@") or (
-                    valor[:1] == "-"
-                    and not re.fullmatch(r"-\d+(\.\d+)?", valor)):
+                valor[:1] == "-" and not re.fullmatch(r"-\d+(\.\d+)?", valor)
+            ):
                 raise ErroValidacao(f"{caminho.name}:{i}: fórmula suspeita")
         linhas.append({k: v.strip() for k, v in linha.items()})
     return linhas
@@ -99,13 +99,18 @@ def validar_parametros(linhas: list[dict], fontes: dict) -> list[dict]:
         if linha["natureza"] not in {"premissa", "estimativa_editavel"}:
             raise ErroValidacao(
                 f"{nome}: natureza {linha['natureza']!r} proibida — "
-                "parâmetro é premissa dada ou estimativa editável, nunca oficial")
+                "parâmetro é premissa dada ou estimativa editável, nunca oficial"
+            )
         if linha["fonte_id"] not in fontes:
             raise ErroValidacao(f"{nome}: fonte desconhecida")
         if not linha["obs"]:
             raise ErroValidacao(f"{nome}: sem observação")
-    obrigatorios = {"isencao_mensal_por_fonte", "prazo_pgbl",
-                    "limite_pgbl_pct", "faixas_marginais"}
+    obrigatorios = {
+        "isencao_mensal_por_fonte",
+        "prazo_pgbl",
+        "limite_pgbl_pct",
+        "faixas_marginais",
+    }
     if not obrigatorios <= vistos:
         raise ErroValidacao(f"parâmetros obrigatórios faltando: {obrigatorios - vistos}")
     return linhas
@@ -141,13 +146,23 @@ def validar_a_verificar(linhas: list[dict], fontes: dict) -> list[dict]:
 
 
 COLUNAS = {
-    "fontes.csv": ["fonte_id", "titulo", "editor", "url",
-                   "data_acesso", "tipo"],
+    "fontes.csv": ["fonte_id", "titulo", "editor", "url", "data_acesso", "tipo"],
     "parametros.csv": ["parametro", "valor", "natureza", "fonte_id", "obs"],
-    "cenarios.csv": ["rotulo", "fonte_a_mensal", "fonte_b_mensal",
-                     "meses", "aporte_pgbl", "natureza"],
-    "a_verificar.csv": ["item", "status", "motivo", "fonte_consultada",
-                        "data_consulta"],
+    "cenarios.csv": [
+        "rotulo",
+        "fonte_a_mensal",
+        "fonte_b_mensal",
+        "meses",
+        "aporte_pgbl",
+        "natureza",
+    ],
+    "a_verificar.csv": [
+        "item",
+        "status",
+        "motivo",
+        "fonte_consultada",
+        "data_consulta",
+    ],
 }
 
 
@@ -157,5 +172,6 @@ def validar_tudo(raw: Path) -> dict:
     validar_parametros(dados["parametros.csv"], fontes)
     validar_cenarios(dados["cenarios.csv"])
     validar_a_verificar(dados["a_verificar.csv"], fontes)
-    dados["fontes_dict"] = fontes
-    return dados
+    resultado: dict = dict(dados)
+    resultado["fontes_dict"] = fontes
+    return resultado

@@ -1,0 +1,38 @@
+{
+  "dir": "docs",
+  "base": "/",
+  "toolsDir": "tools-qa",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/app.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "preencherSeletor": "#renda-a",
+          "valor": "0"
+        },
+        {
+          "preencherSeletor": "#renda-b",
+          "valor": "0"
+        },
+        {
+          "esperaTexto": "Nenhuma renda informada"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "preencherSeletor": "#renda-a",
+          "valor": "-100"
+        },
+        {
+          "esperaTexto": "Valor inválido"
+        }
+      ]
+    }
+  }
+}

@@ -100,6 +100,14 @@ function projetar() {
     (fontes[0].isenta_na_fonte ? " (isenta nesta fonte)" : "");
   el("ret-b").textContent = "Retenção estimada: " + brl(fontes[1].retencao_periodo) +
     (fontes[1].isenta_na_fonte ? " (isenta nesta fonte)" : "");
+  if (["a", "b"].some(function (sufixo) { return Number(el("renda-" + sufixo).value) < 0; })) {
+    el("resultado").innerHTML = "<b>Valor inválido:</b> renda mensal não pode ser negativa — corrija a fonte e a projeção volta.";
+    return;
+  }
+  if (rendaAnual === 0) {
+    el("resultado").innerHTML = "<b>Nenhuma renda informada ainda:</b> preencha ao menos uma fonte acima e a projeção do ajuste aparece aqui.";
+    return;
+  }
   el("resultado").innerHTML =
     "Renda anual somada: <b>" + esc(brl(rendaAnual)) + "</b> · retenção nas fontes: <b>" +
     esc(brl(retTotal)) + "</b> · imposto estimado do ajuste: <b>" + esc(brl(impSem)) +
@@ -214,3 +222,4 @@ el("tabela-averificar").querySelector("tbody").innerHTML = D.a_verificar.map(fun
   return "<tr><td>" + esc(l.item.replace(/-/g, " ")) + "</td><td>" +
     esc(l.status) + "</td><td>" + esc(l.motivo) + "</td></tr>";
 }).join("");
+document.querySelector("[data-estado=\"carregando\"]")?.remove();

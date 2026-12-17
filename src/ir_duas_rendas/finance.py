@@ -26,6 +26,7 @@ Modelo marginal (transparente e reproduzível):
   tributável e só conta se o aporte ocorrer até 31/12/2026 (prazo da
   premissa); aporte depois do prazo entra com dedução zero e aviso.
 """
+
 from __future__ import annotations
 
 import csv
@@ -37,7 +38,7 @@ ISENCAO_MENSAL_PADRAO = 5000.0
 PRAZO_PGBL = date(2026, 12, 31)
 # Faixas marginais de ESTIMATIVA (editáveis na demo e via parâmetro).
 # Não são tabela oficial: largura do excedente mensal x alíquota.
-FAIXAS_ESTIMATIVA = [
+FAIXAS_ESTIMATIVA: list[dict] = [
     {"largura_mensal": 1000.0, "aliquota_pct": 7.5},
     {"largura_mensal": 1500.0, "aliquota_pct": 15.0},
     {"largura_mensal": 2500.0, "aliquota_pct": 22.5},
@@ -66,8 +67,11 @@ def _validar_faixas(faixas: list[dict]) -> list[dict]:
     return faixas
 
 
-def imposto_mensal(renda_mensal: float, isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
-                   faixas: list[dict] | None = None) -> float:
+def imposto_mensal(
+    renda_mensal: float,
+    isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
+    faixas: list[dict] | None = None,
+) -> float:
     """Imposto mensal estimado sobre uma renda, com isenção e faixas marginais."""
     if renda_mensal < 0:
         raise ValueError("renda negativa")
@@ -87,9 +91,12 @@ def imposto_mensal(renda_mensal: float, isencao_mensal: float = ISENCAO_MENSAL_P
     return round(imposto, 2)
 
 
-def retencao_fonte(renda_mensal: float, meses: int = 12,
-                   isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
-                   faixas: list[dict] | None = None) -> dict:
+def retencao_fonte(
+    renda_mensal: float,
+    meses: int = 12,
+    isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
+    faixas: list[dict] | None = None,
+) -> dict:
     """Retenção estimada de UMA fonte pagadora no período."""
     if not 1 <= meses <= 12:
         raise ValueError("meses fora de [1, 12]")
@@ -104,10 +111,13 @@ def retencao_fonte(renda_mensal: float, meses: int = 12,
     }
 
 
-def efeito_pgbl(renda_anual: float, aporte: float,
-                limite_pct: float = LIMITE_PGBL_PCT_PADRAO,
-                data_aporte: date | None = None,
-                prazo: date = PRAZO_PGBL) -> dict:
+def efeito_pgbl(
+    renda_anual: float,
+    aporte: float,
+    limite_pct: float = LIMITE_PGBL_PCT_PADRAO,
+    data_aporte: date | None = None,
+    prazo: date = PRAZO_PGBL,
+) -> dict:
     """Dedução estimada do aporte PGBL, com teto percentual e prazo 31/12."""
     if renda_anual < 0 or aporte < 0:
         raise ValueError("renda/aporte negativo")
@@ -128,11 +138,15 @@ def efeito_pgbl(renda_anual: float, aporte: float,
     }
 
 
-def projecao(fontes: list[dict], isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
-             faixas: list[dict] | None = None, deducoes_anuais: float = 0.0,
-             aporte_pgbl: float = 0.0,
-             limite_pgbl_pct: float = LIMITE_PGBL_PCT_PADRAO,
-             data_aporte: date | None = None) -> dict:
+def projecao(
+    fontes: list[dict],
+    isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
+    faixas: list[dict] | None = None,
+    deducoes_anuais: float = 0.0,
+    aporte_pgbl: float = 0.0,
+    limite_pgbl_pct: float = LIMITE_PGBL_PCT_PADRAO,
+    data_aporte: date | None = None,
+) -> dict:
     """Projeção completa: retenção somada por fonte × imposto do ajuste anual.
 
     fontes: [{"nome": str, "renda_mensal": float, "meses": int}, ...]
@@ -149,9 +163,12 @@ def projecao(fontes: list[dict], isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
         nome = str(fonte.get("nome") or "").strip()
         if not nome:
             raise ValueError("fonte sem nome")
-        d = retencao_fonte(float(fonte["renda_mensal"]),
-                           int(fonte.get("meses", 12)),
-                           isencao_mensal, faixas)
+        d = retencao_fonte(
+            float(fonte["renda_mensal"]),
+            int(fonte.get("meses", 12)),
+            isencao_mensal,
+            faixas,
+        )
         d["nome"] = nome
         detalhes.append(d)
     renda_anual = round(sum(d["renda_periodo"] for d in detalhes), 2)
@@ -183,8 +200,7 @@ def projecao(fontes: list[dict], isencao_mensal: float = ISENCAO_MENSAL_PADRAO,
         "economia_pgbl": round(imposto_sem - imposto_com, 2),
         "saldo_ajuste_sem_pgbl": round(imposto_sem - retencao_total, 2),
         "saldo_ajuste_com_pgbl": round(imposto_com - retencao_total, 2),
-        "armadilha_duas_rendas": (
-            retencao_total == 0 and imposto_sem > 0),
+        "armadilha_duas_rendas": (retencao_total == 0 and imposto_sem > 0),
         "natureza": "estimativa com faixas editáveis; não é apuração oficial",
     }
 
@@ -203,29 +219,74 @@ def exportar_csv(resultado: dict) -> str:
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["secao", "item", "valor_brl", "obs"])
     for f in resultado["fontes"]:
-        w.writerow([_celula_segura("fonte"), _celula_segura(f["nome"]),
-                    f"{f['renda_periodo']:.2f}",
-                    f"renda mensal {f['renda_mensal']:.2f} x {f['meses']} meses"])
-        w.writerow([_celula_segura("retencao"), _celula_segura(f["nome"]),
-                    f"{f['retencao_periodo']:.2f}",
-                    "isenta na fonte" if f["isenta_na_fonte"] else "com retenção"])
+        w.writerow(
+            [
+                _celula_segura("fonte"),
+                _celula_segura(f["nome"]),
+                f"{f['renda_periodo']:.2f}",
+                f"renda mensal {f['renda_mensal']:.2f} x {f['meses']} meses",
+            ]
+        )
+        w.writerow(
+            [
+                _celula_segura("retencao"),
+                _celula_segura(f["nome"]),
+                f"{f['retencao_periodo']:.2f}",
+                "isenta na fonte" if f["isenta_na_fonte"] else "com retenção",
+            ]
+        )
     linhas = [
         ("ajuste", "renda_anual_total", resultado["renda_anual_total"], ""),
         ("ajuste", "retencao_total_fontes", resultado["retencao_total_fontes"], ""),
-        ("ajuste", "imposto_ajuste_sem_pgbl", resultado["imposto_ajuste_sem_pgbl"], "estimativa"),
-        ("ajuste", "saldo_ajuste_sem_pgbl", resultado["saldo_ajuste_sem_pgbl"],
-         "positivo = a pagar; negativo = restituição estimada"),
-        ("pgbl", "aporte", resultado["pgbl"]["aporte"], f"prazo {resultado['pgbl']['prazo']}"),
-        ("pgbl", "dedutivel", resultado["pgbl"]["dedutivel"],
-         f"teto {resultado['pgbl']['limite_pct']}% da renda anual (editável)"),
+        (
+            "ajuste",
+            "imposto_ajuste_sem_pgbl",
+            resultado["imposto_ajuste_sem_pgbl"],
+            "estimativa",
+        ),
+        (
+            "ajuste",
+            "saldo_ajuste_sem_pgbl",
+            resultado["saldo_ajuste_sem_pgbl"],
+            "positivo = a pagar; negativo = restituição estimada",
+        ),
+        (
+            "pgbl",
+            "aporte",
+            resultado["pgbl"]["aporte"],
+            f"prazo {resultado['pgbl']['prazo']}",
+        ),
+        (
+            "pgbl",
+            "dedutivel",
+            resultado["pgbl"]["dedutivel"],
+            f"teto {resultado['pgbl']['limite_pct']}% da renda anual (editável)",
+        ),
         ("pgbl", "economia_estimada", resultado["economia_pgbl"], "estimativa"),
-        ("ajuste", "saldo_ajuste_com_pgbl", resultado["saldo_ajuste_com_pgbl"], "estimativa"),
+        (
+            "ajuste",
+            "saldo_ajuste_com_pgbl",
+            resultado["saldo_ajuste_com_pgbl"],
+            "estimativa",
+        ),
     ]
     for secao, item, valor, obs in linhas:
-        w.writerow([_celula_segura(secao), _celula_segura(item),
-                    f"{valor:.2f}", _celula_segura(obs)])
-    w.writerow([_celula_segura("ressalva"), _celula_segura("natureza"), "",
-                _celula_segura(resultado["natureza"])])
+        w.writerow(
+            [
+                _celula_segura(secao),
+                _celula_segura(item),
+                f"{valor:.2f}",
+                _celula_segura(obs),
+            ]
+        )
+    w.writerow(
+        [
+            _celula_segura("ressalva"),
+            _celula_segura("natureza"),
+            "",
+            _celula_segura(resultado["natureza"]),
+        ]
+    )
     return buf.getvalue()
 
 
@@ -235,26 +296,34 @@ def exportar_json(resultado: dict) -> str:
 
 def exportar_texto(resultado: dict) -> str:
     """Resumo em texto puro para colar em e-mail/mensagem ao contador."""
+
     def brl(v: float) -> str:
         return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
-    linhas = ["IR Duas Rendas — projeção do ajuste anual para o contador (estimativa)", ""]
+    linhas = [
+        "IR Duas Rendas — projeção do ajuste anual para o contador (estimativa)",
+        "",
+    ]
     for f in resultado["fontes"]:
         linhas.append(
             f"- {f['nome']}: {brl(f['renda_mensal'])}/mês x {f['meses']} "
             f"= {brl(f['renda_periodo'])}; retenção estimada "
-            f"{brl(f['retencao_periodo'])}"
-            + (" (isenta na fonte)" if f["isenta_na_fonte"] else ""))
+            f"{brl(f['retencao_periodo'])}" + (" (isenta na fonte)" if f["isenta_na_fonte"] else "")
+        )
     linhas += [
         "",
         f"Renda anual somada: {brl(resultado['renda_anual_total'])}",
         f"Retenção total nas fontes: {brl(resultado['retencao_total_fontes'])}",
         f"Imposto estimado do ajuste (sem PGBL): {brl(resultado['imposto_ajuste_sem_pgbl'])}",
-        f"Saldo estimado sem PGBL: {brl(resultado['saldo_ajuste_sem_pgbl'])} "
-        "(positivo = a pagar)",
-        f"PGBL: aporte {brl(resultado['pgbl']['aporte'])}, dedutível "
-        f"{brl(resultado['pgbl']['dedutivel'])} até {resultado['pgbl']['prazo']}; "
-        f"economia estimada {brl(resultado['economia_pgbl'])}",
+        (
+            f"Saldo estimado sem PGBL: {brl(resultado['saldo_ajuste_sem_pgbl'])} "
+            "(positivo = a pagar)"
+        ),
+        (
+            f"PGBL: aporte {brl(resultado['pgbl']['aporte'])}, dedutível "
+            f"{brl(resultado['pgbl']['dedutivel'])} até {resultado['pgbl']['prazo']}; "
+            f"economia estimada {brl(resultado['economia_pgbl'])}"
+        ),
         f"Saldo estimado com PGBL: {brl(resultado['saldo_ajuste_com_pgbl'])}",
         "",
         "Ressalva: " + resultado["natureza"] + ". Confirmar tabela, "

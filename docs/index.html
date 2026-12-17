@@ -25,6 +25,7 @@
   </div>
 </header>
 <main class="wrap">
+    <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando os dois holerites…"><div class="cartao"><div class="anel" aria-hidden="true"></div><p>Carregando os dois holerites…</p><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div></div></div>
   <section class="kpis" aria-label="Indicadores principais">
     <div class="kpi"><div class="n" id="kpi-cenarios">—</div><div class="l">cenários sintéticos projetados</div></div>
     <div class="kpi"><div class="n" id="kpi-armadilha">—</div><div class="l">na armadilha: retenção zero, ajuste positivo</div></div>
@@ -94,7 +95,7 @@
     <h2>Grade de cenários sintéticos</h2>
     <p>Cenários declarados sintéticos, com as faixas de estimativa padrão.
     “Armadilha” = retenção zero nas fontes e saldo positivo no ajuste.</p>
-    <table id="tabela-cenarios">
+    <table id="tabela-cenarios" tabindex="0" aria-label="Tabela de cenários rolável">
       <thead><tr><th>Cenário</th><th>Fonte A</th><th>Fonte B</th>
       <th>Retenção</th><th>Imposto do ajuste</th><th>Saldo</th>
       <th>Armadilha</th></tr></thead><tbody></tbody>
