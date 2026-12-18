@@ -18,6 +18,27 @@ function brl(v) {
   return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 function el(id) { return document.getElementById(id); }
+/* Renderizacao segura (ESP-04): DOM + textContent, zero innerHTML.
+   Partes: string = texto; {b: texto} = negrito. */
+function montar(no, partes) {
+  no.textContent = "";
+  partes.forEach(function (p) {
+    if (typeof p === "string") { no.appendChild(document.createTextNode(p)); }
+    else { var b = document.createElement("b"); b.textContent = p.b; no.appendChild(b); }
+  });
+}
+function linhaTabela(celulas) {
+  var tr = document.createElement("tr");
+  celulas.forEach(function (c) {
+    var td = document.createElement("td");
+    if (c && typeof c === "object") { var s = document.createElement("strong");
+      s.textContent = c.strong; td.appendChild(s); }
+    else td.textContent = c;
+    tr.appendChild(td);
+  });
+  return tr;
+}
+
 function num(id) { var v = Number(el(id).value); return isFinite(v) && v > 0 ? v : 0; }
 function dataBr(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso; }
 
@@ -101,45 +122,54 @@ function projetar() {
   el("ret-b").textContent = "Retenção estimada: " + brl(fontes[1].retencao_periodo) +
     (fontes[1].isenta_na_fonte ? " (isenta nesta fonte)" : "");
   if (["a", "b"].some(function (sufixo) { return Number(el("renda-" + sufixo).value) < 0; })) {
-    el("resultado").innerHTML = "<b>Valor inválido:</b> renda mensal não pode ser negativa — corrija a fonte e a projeção volta.";
+    montar(el("resultado"), [{ b: "Valor inválido:" }, " renda mensal não pode ser negativa — corrija a fonte e a projeção volta."]);
     return;
   }
   if (rendaAnual === 0) {
-    el("resultado").innerHTML = "<b>Nenhuma renda informada ainda:</b> preencha ao menos uma fonte acima e a projeção do ajuste aparece aqui.";
+    montar(el("resultado"), [{ b: "Nenhuma renda informada ainda:" }, " preencha ao menos uma fonte acima e a projeção do ajuste aparece aqui."]);
     return;
   }
-  el("resultado").innerHTML =
-    "Renda anual somada: <b>" + esc(brl(rendaAnual)) + "</b> · retenção nas fontes: <b>" +
-    esc(brl(retTotal)) + "</b> · imposto estimado do ajuste: <b>" + esc(brl(impSem)) +
-    "</b> · saldo: <b>" + esc(brl(ultimo.saldo_ajuste_sem_pgbl)) + "</b>" +
-    (ultimo.armadilha_duas_rendas
-      ? " — <b>armadilha das duas rendas</b>: nada retido, imposto no ajuste." : ".");
-  el("resultado-pgbl").innerHTML =
-    "Aporte de <b>" + esc(brl(aporte)) + "</b> · dedutível estimado: <b>" +
-    esc(brl(dedutivel)) + "</b> (teto de " + esc(limite) + "% = " + esc(brl(teto)) + ")" +
-    (dentro ? "" : " — <b>fora do prazo de 31/12/2026: dedução zero</b>") +
-    " · economia estimada: <b>" + esc(brl(ultimo.economia_pgbl)) +
-    "</b> · saldo com PGBL: <b>" + esc(brl(ultimo.saldo_ajuste_com_pgbl)) + "</b>.";
-  el("grafico").innerHTML = grafico(retTotal, impSem, impCom);
+  montar(el("resultado"), ["Renda anual somada: ", { b: brl(rendaAnual) },
+    " · retenção nas fontes: ", { b: brl(retTotal) },
+    " · imposto estimado do ajuste: ", { b: brl(impSem) },
+    " · saldo: ", { b: brl(ultimo.saldo_ajuste_sem_pgbl) }]
+    .concat(ultimo.armadilha_duas_rendas
+      ? [" — ", { b: "armadilha das duas rendas" }, ": nada retido, imposto no ajuste."]
+      : ["."]));
+  montar(el("resultado-pgbl"), ["Aporte de ", { b: brl(aporte) },
+    " · dedutível estimado: ", { b: brl(dedutivel) },
+    " (teto de " + limite + "% = " + brl(teto) + ")"]
+    .concat(dentro ? [] : [" — ", { b: "fora do prazo de 31/12/2026: dedução zero" }])
+    .concat([" · economia estimada: ", { b: brl(ultimo.economia_pgbl) },
+      " · saldo com PGBL: ", { b: brl(ultimo.saldo_ajuste_com_pgbl) }, "."]));
+  grafico(el("grafico"), retTotal, impSem, impCom);
 }
-function grafico(ret, sem, com) {
+function grafico(no, ret, sem, com) {
+  var NS = "http://www.w3.org/2000/svg";
   var itens = [["Retenção nas fontes", ret, "#30638e"],
     ["Imposto do ajuste", sem, "#b23a48"], ["Ajuste com PGBL", com, "#5b2333"]];
   var maximo = Math.max(ret, sem, com, 1), largura = 920, altura = 260, base = 210;
-  var svg = '<svg viewBox="0 0 ' + largura + " " + altura + '" width="100%" role="img" ' +
-    'aria-label="Retenção nas fontes versus imposto do ajuste anual">';
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + largura + " " + altura);
+  svg.setAttribute("width", "100%"); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Retenção nas fontes versus imposto do ajuste anual");
+  function elem(nome, attrs, texto) {
+    var e = document.createElementNS(NS, nome);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (texto != null) e.textContent = texto;
+    svg.appendChild(e);
+  }
   itens.forEach(function (it, i) {
     var h = (base - 40) * it[1] / maximo, x = 110 + i * 270, y = base - h;
-    svg += '<rect x="' + x + '" y="' + y + '" width="170" height="' + h +
-      '" fill="' + it[2] + '"></rect>';
-    svg += '<text x="' + (x + 85) + '" y="' + (y - 8) +
-      '" text-anchor="middle" font-size="15" font-weight="bold">' + esc(brl(it[1])) + "</text>";
-    svg += '<text x="' + (x + 85) + '" y="' + (base + 24) +
-      '" text-anchor="middle" font-size="14">' + esc(it[0]) + "</text>";
+    elem("rect", { x: x, y: y, width: 170, height: h, fill: it[2] });
+    elem("text", { x: x + 85, y: y - 8, "text-anchor": "middle",
+      "font-size": 15, "font-weight": "bold" }, brl(it[1]));
+    elem("text", { x: x + 85, y: base + 24, "text-anchor": "middle",
+      "font-size": 14 }, it[0]);
   });
-  svg += '<line x1="60" y1="' + base + '" x2="' + (largura - 40) + '" y2="' + base +
-    '" stroke="#22223b" stroke-width="2"></line></svg>';
-  return svg;
+  elem("line", { x1: 60, y1: base, x2: largura - 40, y2: base,
+    stroke: "#22223b", "stroke-width": 2 });
+  no.textContent = ""; no.appendChild(svg);
 }
 /* Exportação local (Blob, sem rede) */
 function baixar(nome, conteudo, tipo) {
@@ -210,16 +240,21 @@ el("exp-txt").addEventListener("click", function () {
 faixasBox.addEventListener("input", projetar);
 projetar();
 
-el("tabela-cenarios").querySelector("tbody").innerHTML = D.projecoes.map(function (p) {
-  return "<tr><td>" + esc(p.rotulo) + "</td><td>" + esc(brl(p.fonte_a_mensal)) +
-    "</td><td>" + esc(brl(p.fonte_b_mensal)) + "</td><td>" +
-    esc(brl(p.retencao_total_fontes)) + "</td><td>" +
-    esc(brl(p.imposto_ajuste_sem_pgbl)) + "</td><td><strong>" +
-    esc(brl(p.saldo_ajuste_sem_pgbl)) + "</strong></td><td>" +
-    (p.armadilha_duas_rendas ? "sim" : "não") + "</td></tr>";
-}).join("");
-el("tabela-averificar").querySelector("tbody").innerHTML = D.a_verificar.map(function (l) {
-  return "<tr><td>" + esc(l.item.replace(/-/g, " ")) + "</td><td>" +
-    esc(l.status) + "</td><td>" + esc(l.motivo) + "</td></tr>";
-}).join("");
+(function () {
+  var corpo = el("tabela-cenarios").querySelector("tbody");
+  corpo.textContent = "";
+  D.projecoes.forEach(function (p) {
+    corpo.appendChild(linhaTabela([p.rotulo, brl(p.fonte_a_mensal),
+      brl(p.fonte_b_mensal), brl(p.retencao_total_fontes),
+      brl(p.imposto_ajuste_sem_pgbl), { strong: brl(p.saldo_ajuste_sem_pgbl) },
+      p.armadilha_duas_rendas ? "sim" : "não"]));
+  });
+})();
+(function () {
+  var corpo = el("tabela-averificar").querySelector("tbody");
+  corpo.textContent = "";
+  D.a_verificar.forEach(function (l) {
+    corpo.appendChild(linhaTabela([l.item.replace(/-/g, " "), l.status, l.motivo]));
+  });
+})();
 document.querySelector?.("[data-estado=\"carregando\"]")?.remove();

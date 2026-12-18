@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,19 @@ td{border-bottom:1px solid #d8cfb8;padding:.45rem .5rem}
 .kpi{border:2px solid #5b2333;padding:1rem;min-width:10rem;background:#fffdf4}
 .kpi b{font-size:1.7rem;display:block}
 .aviso{border-left:6px solid #b23a48;background:#fdf0ec;padding:1rem}
+@supports(padding:env(safe-area-inset-top)){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style>
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:title" content="IR Duas Rendas">
+<meta property="og:description" content="IR Duas Rendas">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#111827">
 </head>
 <body>
 <header><h1>IR <span>Duas Rendas</span></h1>
