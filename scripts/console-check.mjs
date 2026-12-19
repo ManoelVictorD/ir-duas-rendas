@@ -262,10 +262,11 @@ try {
   rmSync(userDataDir, { recursive: true, force: true });
 }
 
-for (const text of ignored) console.log(`ignorado (ruído do ambiente): ${text}`);
+const semQuebra = (v) => String(v).replace(/[\r\n\u2028\u2029]+/g, " ");
+for (const text of ignored) console.log(`ignorado (ruído do ambiente): ${semQuebra(text)}`);
 if (messages.length > 0) {
   console.error(`FALHA A39: ${messages.length} mensagem(ns) no console:`);
-  for (const text of messages) console.error(`  - ${text}`);
+  for (const text of messages) console.error(`  - ${semQuebra(text)}`);
   process.exit(1);
 }
 console.log("OK A39: console totalmente silencioso (0 mensagens) no carregamento e na interação.");
