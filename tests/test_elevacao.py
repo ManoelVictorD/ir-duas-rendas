@@ -83,4 +83,5 @@ def test_orcamento_performance():
     total = sum(
         (ROOT / p).stat().st_size for p in ("docs/index.html", "docs/app.js", "docs/styles.css")
     )
-    assert total <= 26500, f"dashboard com {total} bytes acima do orçamento {26500}"  # medido 19/12 pos-elevacao: 25221 +5%
+    # medido 19/12 pos-elevacao: 25221 bytes; budget = medido +5%
+    assert total <= 26500, f"dashboard com {total} bytes acima do orçamento {26500}"
