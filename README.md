@@ -7,6 +7,10 @@ do aporte até 31/12/2026 e exportação para o contador.**
 
 Demo: https://manoelvictord.github.io/ir-duas-rendas/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-desktop.png)
+
 ## A dor
 
 A isenção do IR até R$ 5.000/mês é aplicada por fonte pagadora. Duas
