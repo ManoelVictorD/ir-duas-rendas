@@ -263,10 +263,10 @@ try {
 }
 
 const semQuebra = (v) => String(v).replace(/[\r\n\u2028\u2029]+/g, " ");
-for (const text of ignored) console.log(`ignorado (ruído do ambiente): ${semQuebra(text)}`);
+for (const text of ignored) console.log(`ignorado (ruído do ambiente): ${JSON.stringify(semQuebra(text))}`);
 if (messages.length > 0) {
   console.error(`FALHA A39: ${messages.length} mensagem(ns) no console:`);
-  for (const text of messages) console.error(`  - ${semQuebra(text)}`);
+  for (const text of messages) console.error(`  - ${JSON.stringify(semQuebra(text))}`);
   process.exit(1);
 }
 console.log("OK A39: console totalmente silencioso (0 mensagens) no carregamento e na interação.");

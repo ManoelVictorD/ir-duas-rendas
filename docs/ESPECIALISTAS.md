@@ -40,3 +40,22 @@ arsenal/conhecimento citadas por departamento acima → decisões de
 preservar funcionalidade/identidade e corrigir só o reprovado →
 evidências executáveis no CI (qa-visual, suíte, lint/type, segurança)
 e screenshots olhados registrados no relatório do grupo 7.
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD e alertas)
+
+- Causa 1 (job Higiene de código): ruff E501 em
+  `tests/test_regressao_log_injection.py:21` (124 de 100 colunas).
+  Correção: assert quebrado em linhas curtas e arquivo formatado;
+  `ruff check src tests` e `ruff format --check src tests` verdes
+  localmente.
+- Causa 2 (alertas CodeQL #3 e #4 js/log-injection, abertos no HEAD
+  anterior): o `semQuebra` sozinho não foi reconhecido como
+  sanitizador e os textos vindos da página seguiam marcados em
+  `scripts/console-check.mjs`. Correção sem supressão: o valor
+  logado passa por `JSON.stringify(semQuebra(...))`, que escapa
+  qualquer quebra de linha residual antes de imprimir (ruído
+  ignorado e mensagens do console). Regressão nomeada atualizada
+  para exigir o escape via JSON e reprovar log só com semQuebra.
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alertas #3/#4 conferidos após o
+  run do CodeQL.
