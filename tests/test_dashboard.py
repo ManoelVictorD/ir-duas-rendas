@@ -12,7 +12,8 @@ def test_csp_sem_frame_ancestors():
 
 
 def test_sem_http_e_sem_console():
-    assert "http://" not in HTML and "http://" not in JS
+    assert "http://" not in HTML
+    assert "http://" not in JS.replace("http://www.w3.org/2000/svg", "")  # namespace SVG, nao rede
     assert "console." not in JS
 
 
