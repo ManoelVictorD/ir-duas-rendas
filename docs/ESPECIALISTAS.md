@@ -68,3 +68,12 @@ E2E front↔back, erro fail-closed e idempotência em
 `tests/test_e2e_contratos_semanal.py`; defeito NaN/inf silencioso em
 `finance.py` corrigido na raiz com regressão. Detalhe em
 `docs/AUDITORIA-ESPECIALIZADA.md`.
+
+## Atualização ESP-12 (2026-12-21): Semgrep como segunda SAST
+
+O Semgrep entrou no CI como segunda ferramenta de SAST ao lado do
+CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
+`semgrep scan --config auto --severity ERROR --error` com SARIF
+enviado ao code scanning. Achado de severidade ERROR reprova o job.
+Regras gratuitas do registro público, sem conta paga. Evidência: job
+`semgrep` no workflow e CI verde no HEAD desta atualização.
