@@ -63,3 +63,29 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alertas #3/#4 conferidos após o
   run do CodeQL.
+
+## Auditoria especializada 2026-12-21 — CLS (AUD-04, Frente F)
+
+HEAD base relido ao vivo e snapshot sincronizado:
+`d8e1e6766b1d1fc1778921db061faf21b8ee41e2`. CLS local (layout-shift,
+1440/768/390): antes 0,077/0,164/0,142; depois 0,001/0,002/0,008.
+Causa: skeleton de carregamento em fluxo (~260px) removido pelo
+app.js deslocava main e KPIs. Correção de raiz: indicador de
+carregamento flutuante fora do fluxo (`position:fixed`, some ao
+montar, sem esconder conteúdo) + reserva de altura dos blocos
+dinâmicos (retenção, resultado e gráfico SVG 920x260) em
+`docs/styles.css`, identidade dois holerites intacta. Regressão:
+`tests/test_regressao_cls_skeleton_em_fluxo.py`. Overflow 0, console
+limpo nos 3 viewports; screenshot tablet olhado.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Diff só CSS de reserva/indicador; identidade bordô/creme intacta no screenshot. |
+| AUD-02 Layout visual | PASSA | Screenshot 768 olhado; overflow 0 nos 3 viewports, sem sobreposição/corte. |
+| AUD-03 UX/responsivo | PASSA | CLS re-medido 1440/768/390 < 0,1; formulário e fluxo inalterados. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,077/0,164/0,142 → 0,001/0,002/0,008; orçamento de bytes dentro do teto. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos 3 viewports; nenhum JS alterado. |
+| AUD-06 Back-end/dados/segurança | PASSA | Nenhum dado/contrato alterado; suíte executada. |
+| AUD-07 Full-stack | PASSA | Projeção, gráfico e tabelas renderizados na medição local. |
+| AUD-08 Arsenal/referências | PASSA | Skeleton fora do fluxo + reserva proporcional (web.dev CLS), com regressão. |
+| AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS máximo 0,008, overflow 0, console 0. |
