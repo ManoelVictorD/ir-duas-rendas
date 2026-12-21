@@ -32,6 +32,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 from datetime import date
 
 ISENCAO_MENSAL_PADRAO = 5000.0
@@ -47,12 +48,19 @@ FAIXAS_ESTIMATIVA: list[dict] = [
 LIMITE_PGBL_PCT_PADRAO = 12.0  # parâmetro editável, confirmar com contador
 
 
+def _finito(nome: str, valor: float) -> float:
+    """NaN/inf nunca viram número silencioso (NaN virava imposto 0,0)."""
+    if not math.isfinite(valor):
+        raise ValueError(f"{nome} não finito")
+    return valor
+
+
 def _validar_faixas(faixas: list[dict]) -> list[dict]:
     if not faixas:
         raise ValueError("faixas vazias")
     anterior = -1.0
     for i, faixa in enumerate(faixas):
-        aliq = float(faixa["aliquota_pct"])
+        aliq = _finito("alíquota", float(faixa["aliquota_pct"]))
         if not 0 <= aliq < 100:
             raise ValueError("alíquota fora de [0, 100)")
         if aliq < anterior:
@@ -62,7 +70,7 @@ def _validar_faixas(faixas: list[dict]) -> list[dict]:
         if largura is None:
             if i != len(faixas) - 1:
                 raise ValueError("faixa sem largura só pode ser a última")
-        elif float(largura) <= 0:
+        elif _finito("largura de faixa", float(largura)) <= 0:
             raise ValueError("largura de faixa deve ser positiva")
     return faixas
 
@@ -73,6 +81,8 @@ def imposto_mensal(
     faixas: list[dict] | None = None,
 ) -> float:
     """Imposto mensal estimado sobre uma renda, com isenção e faixas marginais."""
+    _finito("renda mensal", renda_mensal)
+    _finito("isenção mensal", isencao_mensal)
     if renda_mensal < 0:
         raise ValueError("renda negativa")
     if isencao_mensal < 0:
@@ -119,6 +129,9 @@ def efeito_pgbl(
     prazo: date = PRAZO_PGBL,
 ) -> dict:
     """Dedução estimada do aporte PGBL, com teto percentual e prazo 31/12."""
+    _finito("renda anual", renda_anual)
+    _finito("aporte", aporte)
+    _finito("limite percentual", limite_pct)
     if renda_anual < 0 or aporte < 0:
         raise ValueError("renda/aporte negativo")
     if not 0 <= limite_pct <= 100:
@@ -155,6 +168,7 @@ def projecao(
     """
     if not fontes:
         raise ValueError("nenhuma fonte informada")
+    _finito("deduções anuais", deducoes_anuais)
     if deducoes_anuais < 0:
         raise ValueError("deduções negativas")
     faixas = _validar_faixas(FAIXAS_ESTIMATIVA if faixas is None else faixas)

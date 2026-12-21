@@ -89,3 +89,34 @@ limpo nos 3 viewports; screenshot tablet olhado.
 | AUD-07 Full-stack | PASSA | Projeção, gráfico e tabelas renderizados na medição local. |
 | AUD-08 Arsenal/referências | PASSA | Skeleton fora do fluxo + reserva proporcional (web.dev CLS), com regressão. |
 | AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS máximo 0,008, overflow 0, console 0. |
+
+## Varredura semanal 2026-12-21 — auditor fullstack/contratos reexercitado
+
+Motivo: veredito AUD-07 estava defasado (mantido sem reexercício).
+HEAD remoto relido antes da edição:
+`e067af712d1d51dd337a46d45b79b8b323c0b376`, snapshot sincronizado.
+Exercício real novo em `tests/test_e2e_contratos_semanal.py` (3 testes
+verdes neste HEAD) e defeito real encontrado e corrigido na raiz:
+
+- Defeito: renda `NaN` virava imposto mensal 0,0 silencioso (isenção
+  inventada), `inf` virava imposto `inf` e o teto PGBL aceitava
+  `NaN`/`inf`. Correção em `src/ir_duas_rendas/finance.py`: guarda
+  `_finito` (math.isfinite) em renda, isenção, alíquota/largura de
+  faixa, renda anual/aporte/limite PGBL e deduções anuais, sempre
+  `ValueError` fail-closed. Regressão nomeada no teste novo.
+- E2E front↔back: `build()` → `metricas.json` →
+  `scripts/render_dashboard.py` → `docs/data.js`, contrato exato de
+  chaves com valores idênticos ao back, `window.DADOS` consumido por
+  `app.js`, ordem de carregamento conferida, cenários = projeções.
+- Erro: além de NaN/inf, renda negativa, projeção sem fontes e CSV
+  bruto adulterado (renda negativa) reprovam sem saída parcial.
+- Idempotência: build + render repetidos, `metricas.json` e
+  `docs/data.js` byte a byte idênticos (sha256).
+
+Suíte local completa: 69 testes verdes, 1 skipped preexistente.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-07 Full-stack/contratos | PASSA (reexercitado 2026-12-21) | E2E + erro + idempotência acima, no HEAD `e067af7` |
+| AUD-06 Back-end/dados | PASSA (pós-correção) | NaN/inf fail-closed com regressão; nenhum número silencioso |
+| AUD-09 Cético | PASSA | defeito reproduzido antes, zerado depois; gate nenhum enfraquecido |
