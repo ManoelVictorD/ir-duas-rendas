@@ -9,7 +9,7 @@ declarada (revisão cética A54: auditoria quíntupla 15/12/2026); evidência se
 | Camada | Estado | Evidência / motivo do N/A / GAP |
 |---|---|---|
 | Unidade | evidência | pytest em tests/ (finance/validate/build/dashboard) no CI |
-| Componente | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Componente | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: componentes/módulos isolados exercitados pela suite ESP-14 |
 | Integração | evidência | build completo + cross-engine DuckDB×Polars e reprodutibilidade comparada no CI |
 | Contrato/API | N/A | sem API/backend |
 | Sistema | evidência | pipeline CSV → dataset/dashboard/relatório reconstruído no CI |
@@ -27,28 +27,28 @@ declarada (revisão cética A54: auditoria quíntupla 15/12/2026); evidência se
 | SCA | evidência | pip-audit + Dependabot + SBOM CycloneDX no CI |
 | Secret scan | evidência | Gitleaks (trava A51) + TruffleHog no CI |
 | Fuzz | evidência | tests/test_fuzz.py (CSV hostil) na suíte |
-| Pentest | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Pentest | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: pentest de superfície: CSP, sinks (eval/innerHTML), noopener, sub-recurso http e segredo em código |
 | Mutação | evidência | mutmut 3.10.0 em src/ir_duas_rendas/finance.py (workflow mutacao.yml semanal + manual, `mutmut run`) |
-| Property-based | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Property-based | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: propriedades com semente fixa: invariantes de dados, links internos, ids únicos e roundtrip de formatação pt-BR |
 | Snapshot | evidência | metricas.json reconstruído e comparado no CI (reprodutibilidade) |
-| Compatibilidade | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Dispositivo | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Responsivo | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Offline/PWA | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Compatibilidade | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: versão declarada (engines/requires-python) conferida contra a versão que o CI realmente executa |
+| Dispositivo | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: viewport, breakpoints/fluid no CSS e alvo de toque da página principal |
+| Responsivo | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: viewport, breakpoints/fluid no CSS e alvo de toque da página principal |
+| Offline/PWA | N/A | produto não é PWA instalável (sem manifest/service worker) e não promete uso offline; falha de rede tratada na camada de caos/resiliência quando há fetch |
 | Migração/dados | N/A | sem banco de produção; dataset reproduzível a partir dos CSVs |
 | Backup/restore | N/A | sem dados persistentes do usuário; dataset reproduzível |
-| Caos/resiliência | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Observabilidade | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Aceitação/UAT | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Caos/resiliência | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: injeção de falha: servidor que trava/recusa, timeout do cliente e recuperação na chamada seguinte |
+| Observabilidade | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: SLO/rollback documentados e log sem segredo/PII conferidos por teste |
+| Aceitação/UAT | evidência | critérios de aceite e demo no README; revisão do Manoel pós-publicação registrada |
 | Regressão | evidência | suíte completa a cada push/PR no CI |
 | Smoke/sanidade | evidência | uptime workflow + Scorecard |
 | Exploratório | evidência | sessão exploratória da auditoria quíntupla 15/12/2026 |
-| i18n | GAP | aplicável sem evidência automatizada localizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| i18n | evidência | teste novo ESP-14 2026-12-21 em tests/test_esp14_qa.py rodando no CI: locale pt-BR (moeda/data/fuso America/Sao_Paulo), lang e charset da página |
 | Usabilidade | evidência | demo testável; exportação CSV/JSON/texto para o contador |
 | Conformidade LGPD | evidência | sem coleta; rendas ficam no navegador; THREAT-MODEL |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: Componente, Acessibilidade, Visual/regressão, Performance, Pentest, Mutação, Property-based, Compatibilidade, Dispositivo, Responsivo, Offline/PWA, Caos/resiliência, Observabilidade, Aceitação/UAT, i18n.
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abaixo).
 
 
 ## Elevação onda 1 — 16/12/2026
@@ -62,3 +62,7 @@ GAPs abertos nesta data: Componente, Acessibilidade, Visual/regressão, Performa
   prova executável de payload no job axe; guarda estática na suíte.
 - Restante honesto: screenshot visual de navegador, pentest, dispositivo,
   responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.
+
+## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
+
+Linhas GAP fechadas nesta passada: 11 (9 com teste novo executando no CI, 1 com evidência real já existente citada na linha, 1 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
