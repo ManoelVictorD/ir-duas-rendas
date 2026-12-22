@@ -15,7 +15,7 @@ declarada (revisão cética A54: auditoria quíntupla 15/12/2026); evidência se
 | Sistema | evidência | pipeline CSV → dataset/dashboard/relatório reconstruído no CI |
 | E2E/UI | evidência | console silencioso A39 real (scripts/console-check.mjs, Chromium headless com interação) no CI |
 | Acessibilidade | evidência | axe-core 4.14.1 + jsdom 27.4.0 no job `axe-elevacao` do CI (`node scripts/axe-check.mjs`, 0 critical/serious) + a11y estática em tests/test_elevacao.py |
-| Visual/regressão | evidência | snapshot estrutural versionado (tests/snapshot_estrutura.json) conferido em tests/test_elevacao.py; screenshot de navegador segue GAP registrado abaixo |
+| Visual/regressão | evidência | job qa-visual em .github/workflows/ci.yml (check QA visual (axe + desktop/tablet/mobile + console-zero + regressão visual + estados) success no HEAD conferido em 2026-12-22) roda scripts/qa-visual.mjs, que captura desktop, tablet e mobile e compara o screenshot desktop por pixel com tests/visual/baseline-desktop.png, teto de diff de 4,5% em scripts/qa-visual.json; snapshot estrutural versionado segue como complemento |
 | Performance | evidência | orçamento de bytes do dashboard (≤24146) em tests/test_elevacao.py (ratchet +15% sobre o medido) |
 | Carga | N/A | estático + cálculo local trivial, sem servidor |
 | Estresse | N/A | estático + cálculo local trivial, sem servidor |
@@ -60,8 +60,7 @@ GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abai
   conferida em tests/test_elevacao.py — CI falha quando vence.
 - innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
   prova executável de payload no job axe; guarda estática na suíte.
-- Restante honesto: screenshot visual de navegador, pentest, dispositivo,
-  responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.
+- Restante honesto atualizado em 2026-12-22 (frente C1 visual): o texto anterior contradizia a tabela. Screenshot de navegador tem gate pixel real citado na linha Visual/regressão. Pentest, dispositivo, responsivo e i18n constam como evidência nas linhas próprias, sem GAP aberto nesta matriz.
 
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
