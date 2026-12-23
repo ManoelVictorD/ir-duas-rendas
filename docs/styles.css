@@ -119,3 +119,31 @@ img{max-width:100%}
 @media(max-width:900px){.mini{min-height:3.1em}#resultado{min-height:7rem}}
 @media(max-width:640px){.mini{min-height:1.55em}#resultado{min-height:8.6rem}#resultado-pgbl{min-height:7rem}}
 @media(max-width:480px){.mini{min-height:3.1em}.resultado{min-height:10.2rem}}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .kpi,
+  .resultado,
+  .aviso,
+  .estado-carregando,
+  .grafico {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .kpi { border: 1px solid CanvasText; }
+  .resultado { outline: 1px solid Highlight; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}
