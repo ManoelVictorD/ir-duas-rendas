@@ -235,7 +235,12 @@ try {
     }
     return res.result?.result?.value;
   };
-  const versao = await evalJs("document.getElementById('versao')?.textContent ?? ''");
+  let versao = "";
+  for (let i = 0; i < 30; i += 1) {
+    versao = await evalJs("document.getElementById('versao')?.textContent ?? ''");
+    if (String(versao).includes("dataset")) break;
+    await sleep(500);
+  }
   if (!String(versao).includes("dataset")) {
     throw new Error(`demo não renderizou (versao: ${JSON.stringify(versao)})`);
   }
