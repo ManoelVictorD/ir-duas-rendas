@@ -26,7 +26,7 @@
     nenhuma — e mesmo assim gerar imposto no ajuste anual, quando as
     fontes são somadas. Projete antes, com o efeito do PGBL até
     31/12/2026, e exporte para o seu contador.</p>
-    <p class="meta"><span id="versao">dataset</span> · <span id="gerado"></span> ·
+    <p class="meta"><span id="versao">dataset v1.0.0</span> · <span id="gerado">gerado em 15/12/2026</span> ·
     <a href="https://github.com/ManoelVictorD/ir-duas-rendas">código e dados no GitHub</a> ·
     <a href="metodologia.html">metodologia</a> · <a href="fontes.html">fontes</a></p>
   </div>
@@ -34,10 +34,10 @@
 <main id="conteudo" class="wrap">
     <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando os dois holerites…"><div class="cartao"><div class="anel" aria-hidden="true"></div><p>Carregando os dois holerites…</p><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div></div></div>
   <section class="kpis" aria-label="Indicadores principais">
-    <div class="kpi"><div class="n" id="kpi-cenarios">—</div><div class="l">cenários sintéticos projetados</div></div>
-    <div class="kpi"><div class="n" id="kpi-armadilha">—</div><div class="l">na armadilha: retenção zero, ajuste positivo</div></div>
-    <div class="kpi"><div class="n" id="kpi-exemplo">—</div><div class="l">saldo estimado de 2× R$ 4.800 sem PGBL</div></div>
-    <div class="kpi"><div class="n" id="kpi-pgbl">—</div><div class="l">economia estimada do PGBL nesse exemplo</div></div>
+    <div class="kpi"><div class="n" id="kpi-cenarios">18</div><div class="l">cenários sintéticos projetados</div></div>
+    <div class="kpi"><div class="n" id="kpi-armadilha">10</div><div class="l">na armadilha: retenção zero, ajuste positivo</div></div>
+    <div class="kpi"><div class="n" id="kpi-exemplo">R$&nbsp;9.270,00</div><div class="l">saldo estimado de 2× R$ 4.800 sem PGBL</div></div>
+    <div class="kpi"><div class="n" id="kpi-pgbl">R$&nbsp;1.350,00</div><div class="l">economia estimada do PGBL nesse exemplo</div></div>
   </section>
 
   <section>
@@ -51,13 +51,13 @@
         <label>Nome <input id="nome-a" type="text" value="Emprego" maxlength="40"></label>
         <label>Renda mensal (R$) <input id="renda-a" type="number" min="0" step="50" value="4800"></label>
         <label>Meses <input id="meses-a" type="number" min="1" max="12" step="1" value="12"></label>
-        <p class="mini" id="ret-a"></p>
+        <p class="mini" id="ret-a">Retenção estimada: R$&nbsp;0,00 (isenta nesta fonte)</p>
       </fieldset>
       <fieldset><legend>Fonte B</legend>
         <label>Nome <input id="nome-b" type="text" value="Freela" maxlength="40"></label>
         <label>Renda mensal (R$) <input id="renda-b" type="number" min="0" step="50" value="4800"></label>
         <label>Meses <input id="meses-b" type="number" min="1" max="12" step="1" value="12"></label>
-        <p class="mini" id="ret-b"></p>
+        <p class="mini" id="ret-b">Retenção estimada: R$&nbsp;0,00 (isenta nesta fonte)</p>
       </fieldset>
     </div>
     <div class="controles">
@@ -70,7 +70,7 @@
       <p class="nota">Cada faixa incide só sobre a fatia do excedente acima
       da isenção. Largura vazia na última faixa = sem teto.</p>
     </details>
-    <div id="resultado" class="resultado" aria-live="polite"></div>
+    <div id="resultado" class="resultado" aria-live="polite">Renda anual somada: <b>R$&nbsp;115.200,00</b> · retenção nas fontes: <b>R$&nbsp;0,00</b> · imposto estimado do ajuste: <b>R$&nbsp;9.270,00</b> · saldo: <b>R$&nbsp;9.270,00</b> — <b>armadilha das duas rendas</b>: nada retido, imposto no ajuste.</div>
     <div id="grafico" class="grafico"></div>
   </section>
 
@@ -84,7 +84,7 @@
       <label>Teto dedutível (% da renda anual) <input id="limite-pgbl" type="number" min="0" max="100" step="0.5" value="12"></label>
       <label>Data do aporte <input id="data-aporte" type="date" value="2026-12-15"></label>
     </div>
-    <div id="resultado-pgbl" class="resultado"></div>
+    <div id="resultado-pgbl" class="resultado">Aporte de <b>R$&nbsp;6.000,00</b> · dedutível estimado: <b>R$&nbsp;6.000,00</b> (teto de 12% = R$&nbsp;13.824,00) · economia estimada: <b>R$&nbsp;1.350,00</b> · saldo com PGBL: <b>R$&nbsp;7.920,00</b>.</div>
   </section>
 
   <section>
