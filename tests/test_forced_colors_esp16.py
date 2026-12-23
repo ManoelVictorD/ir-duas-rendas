@@ -5,7 +5,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 def test_forced_colors_com_cores_do_sistema_e_foco():
-    css = (RAIZ / "docs/styles.css").read_text(encoding="utf-8")
+    css = (RAIZ / "docs/elevacao-a11y.css").read_text(encoding="utf-8")
     assert "@media (forced-colors: active)" in css
     bloco = css[css.index("@media (forced-colors: active)"):]
     assert len(bloco) > 400
