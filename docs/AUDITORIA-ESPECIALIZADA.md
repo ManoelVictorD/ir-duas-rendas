@@ -131,8 +131,8 @@ o texto quebrava para mais uma linha e empurrava o conteúdo 21,06 px
 (uma linha exata), medido nos retângulos anterior e atual do evento
 de layout shift. Correção na causa, sem mudar a identidade visual:
 estado inicial pré-renderizado no HTML com os mesmos valores que o
-JavaScript escreve (metadados, quatro KPIs, retenções das duas fontes
-e os dois blocos de resultado com os valores padrão). O conteúdo
+JavaScript escreve (metadados, quatro KPIs e retenções das duas fontes com os valores
+padrão; os blocos de resultado já tinham altura reservada). O conteúdo
 principal existe sem JavaScript e nada muda de altura na montagem.
 Regressão nomeada: `tests/test_regressao_cls_estado_inicial.py`,
 falhando antes e passando depois.
