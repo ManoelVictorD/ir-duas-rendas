@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 def _brl(v) -> str:
     if v is None:
-        return "—"
+        return "-"
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
@@ -35,7 +35,7 @@ def render() -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>IR Duas Rendas — relatório</title>
+<title>IR Duas Rendas: relatório</title>
 <style>
 body{{font-family:Georgia,serif;background:#f4f1de;color:#22223b;margin:0}}
 header{{background:#5b2333;color:#f4f1de;padding:2.5rem 1.25rem}}
@@ -53,7 +53,7 @@ td{{border-bottom:1px solid #d8cfb8;padding:.45rem .5rem}}
 <body>
 <header><h1>IR <span>Duas Rendas</span></h1>
 <p>A isenção até R$ 5 mil é por fonte pagadora. Somando as fontes no
-ajuste anual, quem parecia isento pode ter imposto a pagar — e o prazo
+ajuste anual, quem parecia isento pode ter imposto a pagar, e o prazo
 do PGBL fecha em 31/12/2026. Foto de {html.escape(m["gerado_em"])},
 cenários sintéticos e faixas de estimativa editáveis.</p></header>
 <main>

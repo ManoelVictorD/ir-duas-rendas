@@ -14,7 +14,7 @@ function esc(v) {
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function brl(v) {
-  if (v == null || !isFinite(v)) return "—";
+  if (v == null || !isFinite(v)) return "-";
   return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 function el(id) { return document.getElementById(id); }
@@ -53,7 +53,7 @@ el("kpi-pgbl").textContent = brl(A.exemplo_duas_4800.economia_pgbl);
 var faixasBox = el("faixas");
 D.faixas_estimativa.forEach(function (f, i) {
   var lab = document.createElement("label");
-  lab.textContent = "Faixa " + (i + 1) + " — largura (R$) / alíquota (%)";
+  lab.textContent = "Faixa " + (i + 1) + ": largura (R$) / alíquota (%)";
   var larg = document.createElement("input");
   larg.type = "number"; larg.min = "0"; larg.step = "50";
   larg.id = "faixa-larg-" + i;
@@ -122,7 +122,7 @@ function projetar() {
   el("ret-b").textContent = "Retenção estimada: " + brl(fontes[1].retencao_periodo) +
     (fontes[1].isenta_na_fonte ? " (isenta nesta fonte)" : "");
   if (["a", "b"].some(function (sufixo) { return Number(el("renda-" + sufixo).value) < 0; })) {
-    montar(el("resultado"), [{ b: "Valor inválido:" }, " renda mensal não pode ser negativa — corrija a fonte e a projeção volta."]);
+    montar(el("resultado"), [{ b: "Valor inválido:" }, " renda mensal não pode ser negativa, corrija a fonte e a projeção volta."]);
     return;
   }
   if (rendaAnual === 0) {
@@ -134,12 +134,12 @@ function projetar() {
     " · imposto estimado do ajuste: ", { b: brl(impSem) },
     " · saldo: ", { b: brl(ultimo.saldo_ajuste_sem_pgbl) }]
     .concat(ultimo.armadilha_duas_rendas
-      ? [" — ", { b: "armadilha das duas rendas" }, ": nada retido, imposto no ajuste."]
+      ? [", ", { b: "armadilha das duas rendas" }, ": nada retido, imposto no ajuste."]
       : ["."]));
   montar(el("resultado-pgbl"), ["Aporte de ", { b: brl(aporte) },
     " · dedutível estimado: ", { b: brl(dedutivel) },
     " (teto de " + limite + "% = " + brl(teto) + ")"]
-    .concat(dentro ? [] : [" — ", { b: "fora do prazo de 31/12/2026: dedução zero" }])
+    .concat(dentro ? [] : [", ", { b: "fora do prazo de 31/12/2026: dedução zero" }])
     .concat([" · economia estimada: ", { b: brl(ultimo.economia_pgbl) },
       " · saldo com PGBL: ", { b: brl(ultimo.saldo_ajuste_com_pgbl) }, "."]));
   grafico(el("grafico"), retTotal, impSem, impCom);
@@ -209,7 +209,7 @@ function csvExport() {
   }).join("\n") + "\n";
 }
 function textoExport() {
-  var linhas = ["IR Duas Rendas — projeção do ajuste anual (estimativa)", ""];
+  var linhas = ["IR Duas Rendas: projeção do ajuste anual (estimativa)", ""];
   ultimo.fontes.forEach(function (f) {
     linhas.push("- " + f.nome + ": " + brl(f.renda_mensal) + "/mês x " + f.meses +
       " = " + brl(f.renda_periodo) + "; retenção estimada " + brl(f.retencao_periodo));
