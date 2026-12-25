@@ -79,3 +79,18 @@ Regras gratuitas do registro público, sem conta paga. Evidência: job
 `semgrep` no workflow e CI verde no HEAD desta atualização.
 
 Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
+
+## ESP-01 aplicado e verificado em 2026-12-25 (passada das 06:15, grupo E)
+
+ESP-01 produto aplicado e verificado neste commit, filho direto do HEAD
+base `917e318a84b54213e96a29fe9f449ba2dce73356` relido no remoto antes da edição. As sete práticas do
+catálogo ESP-01, incluindo as inserções de 19 a 25/12, estão em
+`docs/PRODUTO.md` com conteúdo específico deste produto: feature toggles
+com ciclo de vida, árvore de oportunidade e solução com North Star
+registrada sem telemetria afirmada, Kano hipotético sem amostra com as
+classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3
+ordenado, pré-mortem com dono, mapeamento de suposições com teste do
+quadrante importante sem evidência e mapa de impacto com ator, impacto,
+entregável e suposição testável. Nenhum número, usuário, métrica ou
+amostra inventado: hipótese registrada como hipótese. Vereditos
+existentes das demais disciplinas preservados sem alteração nesta passada.
