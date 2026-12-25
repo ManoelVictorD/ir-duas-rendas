@@ -84,7 +84,7 @@
   "hashes_raw_sha256": {
     "a_verificar.csv": "47621bbc9be256b1838ce667983d6615bb9b649babd49caae117ea75524ff32e",
     "cenarios.csv": "63b985b0ac812d55ecdc28d7ea87695099c13e4fb366f34d26b26ad2bd0696f6",
-    "fontes.csv": "e372d758cd6f085894791fff2a184479cf1db3ea16bf692b26ca460725a0ce33",
+    "fontes.csv": "38c9383f70eed0ba9d1032b8cfdd63323ad6c4e2812836e431b2b8ccd45f3f79",
     "parametros.csv": "20625fb47accf82cebc20e4a57ae354b4f8604a91aa5d9d3f672ef25e7e841f4"
   },
   "parametros": [

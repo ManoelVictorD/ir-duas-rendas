@@ -7,6 +7,8 @@
   novas tentativas de remoção, corrigindo a falha ENOTEMPTY do CI sem
   afrouxar o gate de console silencioso. Texto de produto enxutado para
   voltar ao budget de performance vigente, sem elevar o teto.
+- Hash de fontes.csv em metricas.json regenerado após a troca de
+  pontuação na fonte, fechando a reprodutibilidade do build.
 
 ## 1.0.0 — 2026-12-15
 
