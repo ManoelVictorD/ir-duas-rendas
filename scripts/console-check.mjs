@@ -82,6 +82,25 @@ console.log(`console-check: usando Chromium em ${executable}`);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Encerra o Chromium e só então remove o perfil: remover com o processo
+// ainda escrevendo no diretório falha com ENOTEMPTY (visto no CI em
+// 2026-12-25). Espera a saída, força se demorar e repete a remoção.
+async function encerrarChrome(proc, userDataDir) {
+  if (proc.exitCode === null && proc.signalCode === null) {
+    const saiu = new Promise((resolve) => proc.once("exit", resolve));
+    proc.kill("SIGTERM");
+    const forcou = await Promise.race([
+      saiu.then(() => false),
+      sleep(5000).then(() => true),
+    ]);
+    if (forcou) {
+      proc.kill("SIGKILL");
+      await Promise.race([saiu, sleep(5000)]);
+    }
+  }
+  rmSync(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+}
+
 // Sobe o Chromium e espera o DevTools Protocol responder de verdade.
 // Fechamento auditoria 15/12/2026: no runner o CDP não respondeu em 10s
 // com stderr descartado (falha cega). Agora: flags de container/runner
@@ -149,8 +168,7 @@ async function launchChrome(attempt) {
     }
     await sleep(250);
   }
-  proc.kill("SIGKILL");
-  rmSync(userDataDir, { recursive: true, force: true });
+  await encerrarChrome(proc, userDataDir);
   throw new Error(
     `tentativa ${attempt}: Chromium não respondeu no DevTools Protocol` +
       (exitInfo ? ` (${exitInfo})` : " em 60s") +
@@ -263,8 +281,7 @@ try {
   await sleep(1500);
   ws.close();
 } finally {
-  proc.kill("SIGTERM");
-  rmSync(userDataDir, { recursive: true, force: true });
+  await encerrarChrome(proc, userDataDir);
 }
 
 const semQuebra = (v) => String(v).replace(/[\r\n\u2028\u2029]+/g, " ");

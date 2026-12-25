@@ -1,6 +1,4 @@
-# Produto — IR Duas Rendas
-
-
+# Produto: IR Duas Rendas
 
 ## Persona
 Quem sente a dor que este projeto resolve, no contexto de uso real
@@ -20,13 +18,13 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
 
 ## ESP-01 Produto: feature toggles com ciclo de vida (2026-12-25)
 
-Nenhum toggle de experimento ativo hoje, sem hipótese de experimento ligada e sem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar. Experimento só liga com hipótese e métrica de guarda escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
+Nenhum toggle de experimento ativo hoje, sem hipótese ligada nem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar; experimento só liga com hipótese e métrica escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
 
-Toggle candidato nomeado: regra nova de faixas ou isenção, tipo release, dono mantenedor, remoção após virar parâmetro padrão datado, teste nos dois estados (parâmetro anterior e novo). Kill switch de operação: voltar ao parâmetro rotulado como editável se a regra for revogada.
+Toggle candidato: regra nova de faixas ou isenção, tipo release, dono mantenedor, remoção após virar parâmetro padrão datado, teste nos dois estados (anterior e novo). Kill switch de operação: voltar ao parâmetro editável se a regra for revogada.
 
 ## ESP-01 Produto: árvore de oportunidade e solução (OST)
 
-North Star (definição registrada, sem telemetria afirmada): projeções de ajuste anual somando as fontes concluídas antes de 31/12 com o efeito do aporte PGBL entendido, definição registrada sem telemetria coletada hoje e medição apenas local quando houver.
+North Star (sem telemetria coletada hoje; medição apenas local, quando houver): projeções de ajuste anual somando as fontes, concluídas antes de 31/12, com o efeito do aporte PGBL entendido.
 
 Oportunidades a partir da dor real:
 - isenção até R$ 5 mil é por fonte pagadora e quem tem duas rendas acha que está isento
@@ -43,11 +41,11 @@ Soluções comparadas:
 | consulta automática a dados da Receita Federal | descartada | exigiria credencial e dado pessoal para projeção que o aparelho faz |
 | planilha genérica de faixas sem trava de prazo do PGBL | descartada | esconde a data que torna a decisão urgente |
 
-Hipótese: ver retenção por fonte ao lado do imposto do ajuste faz a pessoa entender a armadilha antes do prazo do PGBL. Teste de suposição: pessoa com duas rendas de exemplo explica por que deve no ajuste; limiar hipotético de citar a soma das fontes sem ajuda. Sem amostra coletada.
+Hipótese: ver a retenção por fonte ao lado do imposto do ajuste faz entender a armadilha antes do prazo do PGBL. Teste: pessoa com duas rendas de exemplo explica por que deve no ajuste, citando a soma das fontes sem ajuda. Sem amostra coletada.
 
 ## ESP-01 Produto: Kano (hipótese, sem amostra)
 
-Classificação hipotética de produto, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade da classe obrigatória incompleta reprova o lançamento; item das classes indiferente e reversa só permanece ou é recusado com a justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
+Classificação hipotética, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade obrigatória incompleta reprova o lançamento; item indiferente ou reverso só permanece ou é recusado com justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
 
 | Funcionalidade | Classe Kano | Justificativa |
 |---|---|---|
@@ -64,7 +62,7 @@ Classificação hipotética de produto, sem questionário aplicado, sem par func
 
 ## ESP-01 Produto: CD3 (custo de atraso dividido pela duração)
 
-Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão, com recálculo quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
+Custo de atraso por semana em ordem de grandeza declarada como estimativa (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila da maior para a menor razão, recalculada quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
 
 | Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
 |---|---:|---:|---:|
@@ -76,7 +74,7 @@ Custo de atraso por semana em ordem de grandeza declarada como estimativa de pro
 
 ## ESP-01 Produto: pré-mortem
 
-Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão, agrupadas e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
 
 - Causa: pessoa trata a projeção como imposto exato e é surpreendida na declaração. Resposta: mitigação: rótulo de projeção e parâmetros visíveis junto ao saldo; dono: mantenedor.
 - Causa: faixa ou isenção muda e a base fica velha no ano seguinte. Resposta: sinal precoce: parâmetros editáveis e datados; decisão: revisar a cada regra nova; dono: mantenedor.
@@ -86,7 +84,7 @@ Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Ca
 
 ## ESP-01 Produto: mapeamento de suposições
 
-Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e por evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro, e a decisão de perseverar, pivotar ou encerrar fica registrada com o resultado do teste quando ele rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade, por importância e evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro; perseverar, pivotar ou encerrar fica registrado com o resultado, quando o teste rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
 
 | Suposição | Tipo | Importância | Evidência observável | Teste | Decisão registrada |
 |---|---|---|---|---|---|
@@ -97,7 +95,7 @@ Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posi
 
 ## ESP-01 Produto: mapa de impacto
 
-Objetivo mensurável: toda projeção somando as fontes, com retenção contra ajuste, trava de prazo do PGBL e exportação sem coleta, conferida nos cenários sintéticos declarados. Sem entrega órfã de objetivo, ator e impacto. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
+Objetivo mensurável: toda projeção somando as fontes, com retenção contra ajuste, trava de prazo do PGBL e exportação sem coleta, conferida nos cenários sintéticos declarados. Sem entrega órfã de objetivo, ator e impacto; replanejamento registrado se o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
 
 | Ator | Impacto (mudança de comportamento observável) | Entregável | Suposição testável |
 |---|---|---|---|

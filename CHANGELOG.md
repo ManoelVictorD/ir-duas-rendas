@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado
+
+- Fechamento da auditoria quíntupla de 2026-12-25: o console-check passa a
+  esperar o Chromium encerrar antes de remover o perfil temporário, com
+  novas tentativas de remoção, corrigindo a falha ENOTEMPTY do CI sem
+  afrouxar o gate de console silencioso. Texto de produto enxutado para
+  voltar ao budget de performance vigente, sem elevar o teto.
+
 ## 1.0.0 — 2026-12-15
 
 - Projeção do ajuste anual somando fontes pagadoras: retenção por fonte
