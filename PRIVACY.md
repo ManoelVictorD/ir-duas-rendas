@@ -24,3 +24,13 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Encarregado pelo tratamento (artigo 41 da LGPD, A187 em 28/12/2026)
+
+Fluxo real deste projeto: rendas mensais por fonte informadas para projeção e exportação no próprio aparelho, sem CPF e sem declaração transmitida. O papel de encarregado pelo
+tratamento, para comunicação com titulares e com a ANPD sobre este
+projeto, é exercido pelo mantenedor do repositório pelo canal já
+existente: o reporte privado do GitHub divulgado no SECURITY.md deste repositório, único canal já existente no projeto. Nenhuma pessoa nova nem canal novo foi
+inventado para este registro. Pedido de titular deve trazer só o
+necessário para localizar o dado no aparelho ou no conjunto público,
+sem anexar documento nem dado de terceiro.
