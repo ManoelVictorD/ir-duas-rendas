@@ -103,3 +103,32 @@ Objetivo mensurável: toda projeção somando as fontes, com retenção contra a
 | contador | recebe memória da projeção em vez de números soltos | exportação em CSV, JSON e texto | suposição testável: o resumo é lido sem pedir os dados de novo |
 | mantenedor | revisa faixas e isenção quando a regra muda | parâmetros editáveis e datados | suposição testável: parâmetro velho nunca aparece como regra vigente |
 | fonte pagadora | não muda a retenção, e a pessoa para de esperar isenção total | comparação retenção por fonte contra ajuste | suposição testável: a diferença entre os dois lados é citada na explicação |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 28/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: aviso de prazo do aporte PGBL com a data limite e o efeito estimado na projeção das duas fontes. Ponto de entrada real na projeção interativa, junto ao campo do aporte PGBL e da trava de prazo de 31/12/2026, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: quem descobre a armadilha das duas fontes quer ser avisado antes de o prazo do aporte dedutível fechar, e não na declaração.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso forem a maioria dos cliques e vierem de projeções com saldo a pagar no ajuste; expostos, cliques e pedidos anotados antes de decidir, sem renda digitada sair do aparelho.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 28/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: relatório anual das duas rendas para o contador, com projeção do ajuste, efeito do PGBL dentro do prazo e exportação comentada em CSV, JSON e texto. Unidade de cobrança declarada: reais por declaração anual projetada. Perfil e tamanho da amostra: profissional com emprego e freela, dois empregos ou salário e aluguel, perto dos R$ 5 mil por fonte; amostra alvo declarada como estimativa de coleta: 30 respondentes desse perfil, sem amostra coletada até 28/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor por projeção você duvidaria que a soma das fontes e o efeito do PGBL foram calculados com as faixas certas?
+2. Barato: a partir de que valor o relatório pareceria barato diante do imposto que aparece de uma vez no ajuste anual?
+3. Caro: a partir de que valor ele começaria a parecer caro, mas ainda cogitável antes de fechar o aporte de dezembro?
+4. Caro demais para considerar: acima de que valor você nem cogitaria pagar e levaria só a planilha crua para o contador?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
