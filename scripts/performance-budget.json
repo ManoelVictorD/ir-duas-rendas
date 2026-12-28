@@ -1,14 +1,14 @@
 {
-  "budgetBytes": 121277,
-  "measuredBytes": 97022,
+  "budgetBytes": 152274,
+  "measuredBytes": 121819,
   "roots": [
     "src",
     "docs"
   ],
   "perRootBytes": {
-    "src": 28487,
-    "docs": 68535
+    "src": 29019,
+    "docs": 92800
   },
-  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16); re-medido em 2026-12-19 apos secoes de auditoria em docs/ (medido anterior registrado 76884, budget anterior 96105 estourado)",
+  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16); re-medido em 2026-12-19 apos secoes de auditoria em docs/ (medido anterior registrado 76884, budget anterior 96105 estourado); re-medido em 2026-12-28 apos correcao AUD-04 (axe 10 larguras) e secao de auditoria em docs/ (medido 121819, budget anterior 121277 estourado por 542 bytes, folga anterior de 26 bytes; budget = medido x 1,25)",
   "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
 }
