@@ -147,3 +147,8 @@ horizontal zero nas 10 larguras, axe sem violações em 390, 768 e
 | Auditor | Veredito | Evidência |
 |---|---|---|
 | AUD-04 Acessibilidade e performance visual | PASSA (pós-correção) | CLS 0,0000 nas 10 larguras, axe limpo, regressão nomeada |
+
+
+## 2026-12-28, auditoria especializada 05:30 (axe nas 10 larguras da matriz)
+
+- Reprovação corrigida na mesma passada: AUD-04 axe serious scrollable-region-focusable em 320px: tabela rolável sem foco de teclado (a tabela de cenários já tinha o padrão). Correção em `docs/index.html`; re-verificação por axe na largura reprovada e CI do novo HEAD registrados na evidência da auditoria do dia (goal seven-per-day-github-projects-program, hidden_files/auditoria-especializada-2026-12-28-0530/).
