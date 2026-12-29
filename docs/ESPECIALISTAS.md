@@ -110,3 +110,25 @@ parâmetro ou da renda informada. De concreto entraram
 docs/BUILD-CONFIG.md amarrado aos workflows reais (ESP-12), encarregado
 no PRIVACY.md pelo canal já existente no projeto (ESP-13) e teste de
 lista de verificação da isenção por fonte contra a soma (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+- ESP-15: N/A justificado. Painel, fontes, metodologia e relatório
+  não têm img, picture nem fundo raster de conteúdo, conforme a busca
+  feita; os gráficos nascem dos dados e a captura da interface fica
+  no README. Sem imagem na página, srcset e sizes não têm onde agir.
+- ESP-16: PASSA. Cada página já abre com título próprio, distinguindo
+  painel, fontes, metodologia e relatório.
+- ESP-17: PASSA. Navegação abortada da QA visual, recusas esperadas
+  dos testes de fuzz e de caos e arquivo ilegível do check-links
+  deixaram de ser engolidos sem palavra e declaram o motivo no lugar.
+- ESP-18: PASSA. .env.example novo com ESP14_ROOT, QA_VISUAL_SHOTS e
+  CI, sem valor real; .gitignore protegendo .env e variantes, com
+  exceção só para o exemplo.
+- ESP-19: PASSA conferido no ci.yml: dependency review apenas em
+  pull_request, fail-on-severity high e action por SHA completo.
+- ESP-20: PASSA. Critério de chamado próprio no docs/SLO.md, ligado a
+  imposto calculado errado para quem tem duas fontes de renda.
+- ESP-21: N/A justificado. Não há treino nem inferência: a conta do
+  imposto segue regra declarada e a menção a LLM no validador é recusa
+  de conteúdo, não modelo em serviço.

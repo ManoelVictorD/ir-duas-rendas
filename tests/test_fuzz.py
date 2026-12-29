@@ -11,6 +11,8 @@ def test_fuzz_bytes_aleatorios(tmp_path):
         try:
             ler_csv(p, ["a", "b"])
         except (ErroValidacao, UnicodeDecodeError):
+            # ESP-17: byte aleatório recusado é o resultado esperado;
+            # outra exceção reprova o teste.
             pass
 
 
@@ -23,4 +25,6 @@ def test_fuzz_campos_hostis(tmp_path):
             linhas = ler_csv(p, ["a"])
             assert linhas[0]["a"] == valor
         except ErroValidacao:
+            # ESP-17: campo hostil recusado é o resultado esperado;
+            # outra exceção reprova o teste.
             pass

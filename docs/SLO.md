@@ -19,3 +19,16 @@ código morto. Gatilho de revisão: ao nascer servidor, daemon, worker ou
 transporte residente, o encerramento gracioso com parada de aceite,
 drenagem e prazo declarado entra no mesmo commit que cria o processo,
 com teste executável do sinal.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+Pessoa é chamada somente com urgência, ação possível e impacto
+visível juntos. Aqui, isso acontece se a conta de quem recebe de duas
+fontes sair errada a ponto de a pessoa declarar imposto a pagar ou
+restituição que não existem, caindo em malha fina por confiar no
+número; se uma tabela ou faixa for atualizada na fonte e o painel
+continuar calculando pela antiga em plena temporada de declaração; ou
+se dado de um contribuinte de exemplo vazar para a página pública.
+Atraso de atualização fora da temporada, captura instável e aviso de
+dependência sem exploração conhecida ficam em registro para revisão
+normal, porque chamado sem decisão possível só cansa quem atende.

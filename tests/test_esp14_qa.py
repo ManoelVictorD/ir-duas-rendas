@@ -162,6 +162,8 @@ def test_esp14_caos_timeout_e_recuperacao():
             urllib.request.urlopen(url, timeout=0.3).read()  # noqa: S310  # nosec B310
             raise AssertionError("timeout nao disparou")
         except Exception:
+            # ESP-17: o timeout do servidor de caos é o comportamento sob
+            # teste; a recuperação é provada na requisição seguinte.
             pass
         travar["sim"] = False
         with urllib.request.urlopen(url, timeout=5) as resp:  # noqa: S310  # nosec B310
