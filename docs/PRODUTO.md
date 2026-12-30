@@ -132,3 +132,24 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta de escolha (passada de 30/12/2026)
+
+Decisão que a análise precisa sustentar: escolher o formato da projeção de imposto de quem tem duas fontes pagadoras, para descobrir a soma antes da declaração e ainda dentro do prazo do aporte PGBL. Registro sem número inventado: atributo e nível abaixo são do produto real já descrito neste documento, hipótese aparece como hipótese e nenhum respondente, escolha, demanda ou preço é afirmado como fato. Fonte: Stanford Graduate School of Business, Conjoint Analysis in Marketing Research: A Review of New Developments, Working Paper 1070.
+
+Atributos poucos e independentes, com níveis realistas e concretos:
+- projeção das fontes: soma das duas rendas com a isenção por fonte explicada; soma mais efeito do aporte PGBL até 31/12/2026; os dois mais cenário com e sem aporte lado a lado.
+- entrega ao contador: sem exportação; resumo exportável para o contador; resumo mais memória das premissas usadas na projeção.
+- aviso de prazo: sem aviso; aviso antes de fechar o prazo do aporte dedutível; aviso mais lembrete da declaração com os documentos das duas fontes.
+- preço: três níveis em reais por ano de declaração, fixados antes da coleta a partir da faixa de percepção quando ela existir, sem valor afirmado nesta seção.
+
+Combinações impossíveis ou proibidas declaradas antes da coleta: perfil que afirme isenção sobre a soma das fontes é proibido, assim como nível que guarde renda digitada fora do aparelho sem consentimento declarado. Perfil combinado fora dessas proibições é montado só com os níveis acima, sem nível novo criado na hora da tarefa.
+
+Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completos da projeção ou nenhum deles, imaginando receber de duas fontes e decidir o aporte em dezembro. A opção de nenhum fica sempre visível, porque recusar todos os perfis é resposta real e não erro de coleta. A ordem dos perfis e das tarefas varia entre respondentes para a posição não virar atributo escondido.
+
+- Hipótese declarada antes da coleta: quem tem duas rendas troca exportação elaborada por enxergar o efeito do aporte antes do prazo e por aviso que chegue enquanto ainda dá para agir.
+- Perfil e tamanho da amostra: pessoa com duas fontes pagadoras que achava estar isenta pela regra por fonte; amostra alvo declarada como estimativa de coleta: 30 respondentes desse perfil, sem coleta até 30/12/2026.
+- Leitura só após a coleta: utilidades parciais estimadas por nível e importância relativa de cada atributo lida pela amplitude entre seus níveis, com a contagem de escolhas de nenhum relatada junto, sem transformar preferência declarada em demanda provada.
+- Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
+- Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
+- Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
