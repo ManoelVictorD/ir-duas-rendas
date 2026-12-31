@@ -153,3 +153,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: a entrega tem data fechada no fechamento do prazo do aporte dedutível ao PGBL em 31 de dezembro do ano da renda, marco já tratado neste documento, porque depois dele o aporte não reduz a base daquele ano e a projeção chega tarde. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- soma das duas fontes pagadoras com a isenção por fonte explicada em linguagem comum, porque sem enxergar a soma a pessoa segue achando que está isenta e a projeção perde o sentido.
+- efeito do aporte ao PGBL até o limite dedutível mostrado antes do prazo fechar, porque é a única alavanca ainda aberta em dezembro; omitir torna a entrega inútil no marco.
+- renda digitada fica no aparelho, sem envio para servidor, porque dado de renda fora do aparelho sem necessidade criaria risco que o produto não precisa correr.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- cenário com e sem aporte lado a lado, porque clareia a escolha, embora o efeito isolado do aporte já oriente.
+- resumo exportável para levar ao contador, porque encurta a conversa com o contador, sem bloquear quem decide sozinho.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- aviso antecipado do fechamento do prazo do aporte, porque chega enquanto ainda dá para agir, entra se a janela permitir.
+- memória das premissas usadas na projeção, porque ajuda a auditar a conta meses depois, na declaração.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- preenchimento ou envio da declaração pelo produto: exclusão registrada: declarar é ato do contribuinte ou do contador, fora desta entrega.
+- recomendação de fundo ou instituição para o aporte: exclusão registrada: indicar investimento mudaria a natureza do produto e criaria conflito.
+
+Se dezembro apertar, exportação e aviso cedem antes da soma das fontes e do efeito do aporte: o prazo do PGBL não negocia, o escopo sim. Qualquer troca de categoria fica registrada nesta seção, com data e razão, para não voltar pela porta dos fundos.
