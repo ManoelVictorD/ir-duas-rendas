@@ -176,3 +176,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - recomendação de fundo ou instituição para o aporte: exclusão registrada: indicar investimento mudaria a natureza do produto e criaria conflito.
 
 Se dezembro apertar, exportação e aviso cedem antes da soma das fontes e do efeito do aporte: o prazo do PGBL não negocia, o escopo sim. Qualquer troca de categoria fica registrada nesta seção, com data e razão, para não voltar pela porta dos fundos.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| cenário com e sem aporte ao PGBL lado a lado | 700 | 3 | 80% | 2 | 840 | a comparação direta é o que transforma susto de dezembro em decisão |
+| resumo exportável para levar ao contador | 500 | 1 | 90% | 1 | 450 | contador recebe a memória da projeção em vez de números soltos |
+| aviso antecipado do fechamento do prazo do aporte | 600 | 2 | 70% | 2 | 420 | aviso em novembro ainda permite agir; em janeiro só resta o ajuste |
+| memória das premissas usadas na projeção | 300 | 1 | 90% | 1 | 270 | meses depois, na declaração, dá para auditar o que foi assumido |
+| simulação de segundo emprego entrando no meio do ano | 400 | 2 | 50% | 3 | 133,3 | renda nova no meio do ano muda a soma e hoje exige refazer tudo |
+
+Ordenação resultante: 1º cenário com e sem aporte ao PGBL lado a lado (840); 2º resumo exportável para levar ao contador (450); 3º aviso antecipado do fechamento do prazo do aporte (420); 4º memória das premissas usadas na projeção (270); 5º simulação de segundo emprego entrando no meio do ano (133,3). Limiar de corte deste ciclo: RICE de pelo menos 345; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Ninguém com duas rendas ser pego de surpresa no ajuste anual: a soma das fontes e a alavanca do aporte visíveis enquanto ainda dá para agir.
+Resultados-chave: (1) linha de base hoje, projeção somando as fontes entregue, sem cenário com e sem aporte lado a lado; meta, comparação entregue com a trava de prazo do PGBL e teste cobrindo o limite dedutível. (2) linha de base hoje, nenhuma exportação para o contador; meta, resumo exportável gerado no aparelho, sem renda digitada saindo dele, provado por teste. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e nenhuma recomendação de fundo ou instituição no produto.
+Meta de adoção não entra porque não há coleta de uso: mede-se o que o produto entrega e o que ele se recusa a fazer, ambos conferíveis no código.
